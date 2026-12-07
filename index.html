@@ -23,10 +23,11 @@
   <link rel="icon" href="/favicon.png?v=4" type="image/png" sizes="256x256">
   <link rel="apple-touch-icon" href="icon.jpg">
   <link rel="preconnect" href="https://feeds.behold.so" crossorigin>
-  <link rel="preload" href="/fonts/montserrat-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/cinzel-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=202612060300">
-  <link rel="preload" as="image" href="/media/hero.jpg?v=5">
+  <link rel="preload" href="/fonts/inter-display-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-display-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=202612070100">
+  <link rel="preload" as="image" href="/media/hero-ferrari.jpg?v=1" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="/media/hero-ferrari-phone.jpg?v=1" media="(max-width: 760px)">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -216,20 +217,18 @@
 
 <main id="top">
 
-  <!-- Hero -->
-  <section class="hero hero-texture">
+  <!-- Hero: full-bleed editorial, same look as the IG carousels -->
+  <section class="hero hero-texture hero-bleed">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="slate">San Diego, CA</p>
-        <h1>The standard your brand <em class="champ">deserves.</em></h1>
-        <p class="lede">Video for the automotive world, from dealerships and exotic rentals to the builds and the people behind them. Every detail handled, from the first idea to the final cut.</p>
+        <h1><span class="h-lead">the standard your <b>brand</b></span> <span class="h-word">deserves.</span></h1>
+        <p class="h-bracket">[ <b><i>automotive</i></b> film, made in san diego ]</p>
         <div class="cta-row">
           <a class="link-arrow" href="#latest" data-fallback="#contact">See what we do</a>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- Who we work with -->
   <section class="band" id="clients">
@@ -259,6 +258,15 @@
     </div>
   </section>
 
+
+  <!-- Full-bleed band -->
+  <section class="bleed-band" aria-label="The details are the story">
+    <div class="bleed-copy">
+      <p class="h-lead">the <b>details</b> are</p>
+      <p class="h-word">the story</p>
+      <p class="h-bracket">[ every surface, lit with <b><i>intent</i></b> ]</p>
+    </div>
+  </section>
 
   <!-- Instagram -->
   <section id="latest" class="latest" data-feed="https://feeds.behold.so/8zb5Au4tAp2fkbW3E5YZ" hidden>
@@ -317,7 +325,7 @@
 
 <div class="dock" id="dock"><a class="btn btn-dark btn-block" href="#contact">Start a project</a></div>
 
-<script src="/vendor/lenis.min.js?v=202612060300" defer></script>
-<script src="/main.js?v=202612060300" defer></script>
+<script src="/vendor/lenis.min.js?v=202612070100" defer></script>
+<script src="/main.js?v=202612070100" defer></script>
 </body>
 </html>
