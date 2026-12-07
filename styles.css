@@ -1799,11 +1799,3 @@ h3, .tiles .tile h3 { font-weight: 600; letter-spacing: -0.03em; }
   .hero.hero-bleed .hero-copy { text-align: center; align-items: center; }
   .hero.hero-bleed .cta-row { justify-content: center; }
 }
-
-/* Full-bleed band between "Who we work with" and the IG feed */
-.bleed-band { position: relative; min-height: clamp(460px, 78vh, 820px); display: grid; place-items: center; text-align: center; overflow: hidden; isolation: isolate;
-  background: url("/media/band-porsche.jpg?v=1") 50% 50% / cover no-repeat; border-block: 1px solid var(--line); }
-.bleed-band::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 52%, rgba(8,9,11,.62), rgba(8,9,11,.2) 72%), linear-gradient(180deg, #0c0e12 0%, rgba(12,14,18,0) 16%, rgba(12,14,18,0) 84%, #0c0e12 100%); }
-.bleed-copy { padding: 64px 24px; }
-.bleed-copy p { margin: 0; }
-@media (max-width: 760px) { .bleed-band { background-image: url("/media/band-porsche-phone.jpg?v=1"); min-height: 82svh; } }
