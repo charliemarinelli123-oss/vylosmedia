@@ -1807,18 +1807,19 @@ h3, .tiles .tile h3 { font-weight: 600; letter-spacing: -0.03em; }
   .hero.hero-bleed .cta-row { justify-content: center; }
 }
 
-/* Desktop hero: three-photo triptych (Porsche, Ferrari, M2), every photo shown at or below native size,
+/* Desktop hero: three-photo triptych (M4, Ferrari, M2), every photo shown at or below native size,
    outer edges and bottom fade into the page background. Phone keeps the single Ferrari frame. */
 .hero-gallery { display: none; }
 @media (min-width: 761px) {
   .hero.hero-bleed::before, .hero.hero-bleed::after { display: none; }
   .hero-gallery { --h: min(56vh, 28vw, 600px); position: absolute; left: 0; right: 0; top: clamp(84px, 11vh, 120px); z-index: 0;
-    display: flex; justify-content: center; gap: 12px; height: var(--h); pointer-events: none;
+    display: flex; justify-content: center; gap: 0; height: var(--h); pointer-events: none;
     -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 52%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 52%, transparent 100%); }
   .hero-gallery img { height: 100%; object-fit: cover; display: block; }
-  .hg-main { width: calc(var(--h) * 1.7823); }
-  .hg-side { width: calc(var(--h) * .75); opacity: .6; filter: grayscale(.75) sepia(.15); }
-  .hg-side:first-child { -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%); mask-image: linear-gradient(90deg, transparent, #000 60%); }
-  .hg-side:last-child { -webkit-mask-image: linear-gradient(270deg, transparent, #000 60%); mask-image: linear-gradient(270deg, transparent, #000 60%); }
+  .hg-main { width: calc(var(--h) * 1.7823); position: relative; z-index: 1;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
+  .hg-side { width: calc(var(--h) * .75); opacity: .6; position: relative; z-index: 0; filter: grayscale(.75) sepia(.15); }
+  .hg-side:first-child { margin-right: calc(var(--h) * -.25); -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%); mask-image: linear-gradient(90deg, transparent, #000 60%); }
+  .hg-side:last-child { margin-left: calc(var(--h) * -.25); -webkit-mask-image: linear-gradient(270deg, transparent, #000 60%); mask-image: linear-gradient(270deg, transparent, #000 60%); }
   .hero.hero-bleed .wrap { position: relative; z-index: 1; }
 }
