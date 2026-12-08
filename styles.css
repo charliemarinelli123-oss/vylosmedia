@@ -1750,7 +1750,7 @@ body > .footer { padding-block: 32px; position: relative; z-index: 41; }
   .hero.hero-texture { min-height: 0; padding-top: calc(60px + 230px); padding-bottom: 170px; }
   .hero.hero-texture::before { inset: 0 0 auto 0; height: 360px; opacity: .9;
     background: url("/media/hero.jpg?v=5") 78% 0 / auto 360px no-repeat;
-    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 52%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 52%, transparent 100%); }
   .hero.hero-texture::after { inset: auto 0 0 0; height: 190px; opacity: .8;
     background: url("/media/hero-jet.jpg?v=2") left 0 bottom 28px / 100% auto no-repeat; }
 }
@@ -1778,7 +1778,7 @@ h3, .tiles .tile h3 { font-weight: 600; letter-spacing: -0.03em; }
 /* Editorial stack shared by the hero and the full-bleed band */
 .h-lead { display: block; font-weight: 300; font-size: clamp(22px, 2.6vw, 40px); letter-spacing: -0.045em; line-height: 1.1; }
 .h-lead b { font-weight: 700; }
-.h-word { display: block; font-weight: 700; font-style: italic; font-size: clamp(76px, 11vw, 168px); letter-spacing: -0.055em; line-height: .9; margin: .08em 0 .14em; }
+.h-word { display: block; font-weight: 700; font-style: italic; font-size: clamp(64px, 9vw, 136px); letter-spacing: -0.055em; line-height: .9; margin: .08em 0 .14em; }
 .h-bracket { font-weight: 500; font-size: clamp(17px, 1.9vw, 28px); letter-spacing: -0.03em; color: var(--text); }
 .h-bracket b { font-weight: 700; }
 .h-bracket i { font-style: italic; }
@@ -1787,7 +1787,7 @@ h3, .tiles .tile h3 { font-weight: 600; letter-spacing: -0.03em; }
    Shown at or below the photo's native size so it stays sharp on retina screens. */
 .hero.hero-bleed { min-height: 100svh; align-items: flex-end; text-align: center; padding-bottom: clamp(56px, 8vh, 104px); border-bottom: 0; }
 .hero.hero-bleed::before { inset: 0; height: auto; opacity: 1; transform: none; mix-blend-mode: normal;
-  background: url("/media/hero-ferrari-wide.jpg?v=1") 50% 22% / min(100%, 1240px) auto no-repeat;
+  background: url("/media/hero-ferrari-wide.jpg?v=2") 50% 22% / min(100%, 1240px) auto no-repeat;
   -webkit-mask-image: linear-gradient(90deg, transparent calc(50% - min(50%, 620px)), #000 calc(50% - min(50%, 620px) + 140px), #000 calc(50% + min(50%, 620px) - 140px), transparent calc(50% + min(50%, 620px))), linear-gradient(180deg, transparent 0, #000 22%, #000 48%, transparent 80%);
   -webkit-mask-composite: source-in;
           mask-image: linear-gradient(90deg, transparent calc(50% - min(50%, 620px)), #000 calc(50% - min(50%, 620px) + 140px), #000 calc(50% + min(50%, 620px) - 140px), transparent calc(50% + min(50%, 620px))), linear-gradient(180deg, transparent 0, #000 22%, #000 48%, transparent 80%);
@@ -1795,14 +1795,32 @@ h3, .tiles .tile h3 { font-weight: 600; letter-spacing: -0.03em; }
 .hero.hero-bleed::after { inset: 0; width: auto; height: auto; top: 0; left: 0; opacity: 1; transform: none; mix-blend-mode: normal;
   background: linear-gradient(180deg, rgba(12,14,18,0) 40%, rgba(12,14,18,.55) 64%, rgba(12,14,18,0) 92%); }
 .hero.hero-bleed h1 { max-width: none; font-size: inherit; margin: 0; }
+.hero.hero-bleed h1 .w { display: block; }
 .hero.hero-bleed .hero-copy { max-width: 980px; }
 .hero.hero-bleed .h-bracket { margin-top: 4px; }
 .hero.hero-bleed .cta-row { margin-top: 30px; }
 @media (max-width: 760px) {
   .hero.hero-bleed { min-height: 0; padding-top: calc(72px + 72vw); padding-bottom: 56px; }
-  .hero.hero-bleed::before { background: url("/media/hero-ferrari-wide.jpg?v=1") 50% 72px / 128% auto no-repeat;
+  .hero.hero-bleed::before { background: url("/media/hero-ferrari-wide.jpg?v=2") 50% 72px / 128% auto no-repeat;
     -webkit-mask-image: linear-gradient(180deg, transparent 72px, #000 150px, #000 calc(72px + 46vw), transparent calc(72px + 74vw)); mask-image: linear-gradient(180deg, transparent 72px, #000 150px, #000 calc(72px + 46vw), transparent calc(72px + 74vw)); }
   .hero.hero-bleed::after { display: none; }
   .hero.hero-bleed .hero-copy { text-align: center; align-items: center; }
   .hero.hero-bleed .cta-row { justify-content: center; }
+}
+
+/* Desktop hero: three-photo triptych (M4, Ferrari, M2), every photo shown at or below native size,
+   outer edges and bottom fade into the page background. Phone keeps the single Ferrari frame. */
+.hero-gallery { display: none; }
+@media (min-width: 761px) {
+  .hero.hero-bleed::before, .hero.hero-bleed::after { display: none; }
+  .hero-gallery { --h: min(56vh, 28vw, 600px); position: absolute; left: 0; right: 0; top: clamp(84px, 11vh, 120px); z-index: 0;
+    display: flex; justify-content: center; gap: 0; height: var(--h); pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 52%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 52%, transparent 100%); }
+  .hero-gallery img { height: 100%; object-fit: cover; display: block; }
+  .hg-main { width: calc(var(--h) * 1.7823); flex: none; position: relative; z-index: 1;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
+  .hg-side { width: calc((100% - var(--h) * 1.7823) / 2 + var(--h) * .25); flex: none; opacity: .75; position: relative; z-index: 0; filter: grayscale(.92) brightness(1.2); }
+  .hg-side:first-child { margin-right: calc(var(--h) * -.25); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
+  .hg-side:last-child { margin-left: calc(var(--h) * -.25); -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 22%); mask-image: linear-gradient(270deg, transparent 0, #000 22%); }
+  .hero.hero-bleed .wrap { position: relative; z-index: 1; }
 }
