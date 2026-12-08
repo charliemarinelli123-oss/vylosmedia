@@ -1783,25 +1783,26 @@ h3, .tiles .tile h3 { font-weight: 600; letter-spacing: -0.03em; }
 .h-bracket b { font-weight: 700; }
 .h-bracket i { font-style: italic; }
 
-/* Hero: zoomed-out Ferrari frame that melts into the dark background.
+/* Hero: zoomed-out Ferrari frame that melts into the page background (no divider line).
    Shown at or below the photo's native size so it stays sharp on retina screens. */
-.hero.hero-bleed { min-height: 100svh; align-items: flex-end; text-align: center; padding-bottom: clamp(56px, 8vh, 104px); }
+.hero.hero-bleed { min-height: 100svh; align-items: flex-end; text-align: center; padding-bottom: clamp(56px, 8vh, 104px); border-bottom: 0; }
 .hero.hero-bleed::before { inset: 0; height: auto; opacity: 1; transform: none; mix-blend-mode: normal;
   background: url("/media/hero-ferrari-wide.jpg?v=1") 50% 22% / min(100%, 1240px) auto no-repeat;
-  -webkit-mask-image: linear-gradient(90deg, transparent calc(50% - min(50%, 620px)), #000 calc(50% - min(50%, 620px) + 140px), #000 calc(50% + min(50%, 620px) - 140px), transparent calc(50% + min(50%, 620px))), linear-gradient(180deg, transparent 0, #000 22%);
+  -webkit-mask-image: linear-gradient(90deg, transparent calc(50% - min(50%, 620px)), #000 calc(50% - min(50%, 620px) + 140px), #000 calc(50% + min(50%, 620px) - 140px), transparent calc(50% + min(50%, 620px))), linear-gradient(180deg, transparent 0, #000 22%, #000 48%, transparent 80%);
   -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(90deg, transparent calc(50% - min(50%, 620px)), #000 calc(50% - min(50%, 620px) + 140px), #000 calc(50% + min(50%, 620px) - 140px), transparent calc(50% + min(50%, 620px))), linear-gradient(180deg, transparent 0, #000 22%);
+          mask-image: linear-gradient(90deg, transparent calc(50% - min(50%, 620px)), #000 calc(50% - min(50%, 620px) + 140px), #000 calc(50% + min(50%, 620px) - 140px), transparent calc(50% + min(50%, 620px))), linear-gradient(180deg, transparent 0, #000 22%, #000 48%, transparent 80%);
           mask-composite: intersect; }
 .hero.hero-bleed::after { inset: 0; width: auto; height: auto; top: 0; left: 0; opacity: 1; transform: none; mix-blend-mode: normal;
-  background: linear-gradient(180deg, rgba(12,14,18,.6) 0%, rgba(12,14,18,0) 16%, rgba(12,14,18,0) 46%, rgba(12,14,18,.85) 66%, #0c0e12 76%); }
+  background: linear-gradient(180deg, rgba(12,14,18,0) 40%, rgba(12,14,18,.55) 64%, rgba(12,14,18,0) 92%); }
 .hero.hero-bleed h1 { max-width: none; font-size: inherit; margin: 0; }
 .hero.hero-bleed .hero-copy { max-width: 980px; }
 .hero.hero-bleed .h-bracket { margin-top: 4px; }
 .hero.hero-bleed .cta-row { margin-top: 30px; }
 @media (max-width: 760px) {
   .hero.hero-bleed { min-height: 0; padding-top: calc(72px + 72vw); padding-bottom: 56px; }
-  .hero.hero-bleed::before { background: url("/media/hero-ferrari-wide.jpg?v=1") 50% 72px / 128% auto no-repeat; -webkit-mask-image: none; mask-image: none; }
-  .hero.hero-bleed::after { background: linear-gradient(180deg, #0c0e12 72px, rgba(12,14,18,0) 160px, rgba(12,14,18,0) calc(72px + 50vw), #0c0e12 calc(72px + 72vw)); }
+  .hero.hero-bleed::before { background: url("/media/hero-ferrari-wide.jpg?v=1") 50% 72px / 128% auto no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, transparent 72px, #000 150px, #000 calc(72px + 46vw), transparent calc(72px + 74vw)); mask-image: linear-gradient(180deg, transparent 72px, #000 150px, #000 calc(72px + 46vw), transparent calc(72px + 74vw)); }
+  .hero.hero-bleed::after { display: none; }
   .hero.hero-bleed .hero-copy { text-align: center; align-items: center; }
   .hero.hero-bleed .cta-row { justify-content: center; }
 }
