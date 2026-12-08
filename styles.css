@@ -1758,3 +1758,44 @@ body > .footer { padding-block: 32px; position: relative; z-index: 41; }
 /* Pricing: Request a quote button inside the "What shapes your quote" card (Charlie 2026-11-12) */
 .factors .factors-cta { display: inline-flex; margin-top: 22px; }
 @media (max-width: 760px) { .factors .factors-cta { display: flex; justify-content: center; width: 100%; } }
+
+/* ---------- Round 14 (Dec 2026): IG carousel look. Inter Display, lowercase editorial type, full-bleed photos ---------- */
+@font-face { font-family: "Inter Display"; font-weight: 300; font-style: normal; font-display: swap; src: url("/fonts/inter-display-300.woff2") format("woff2"); }
+@font-face { font-family: "Inter Display"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/inter-display-400.woff2") format("woff2"); }
+@font-face { font-family: "Inter Display"; font-weight: 500; font-style: normal; font-display: swap; src: url("/fonts/inter-display-500.woff2") format("woff2"); }
+@font-face { font-family: "Inter Display"; font-weight: 500; font-style: italic; font-display: swap; src: url("/fonts/inter-display-500i.woff2") format("woff2"); }
+@font-face { font-family: "Inter Display"; font-weight: 700; font-style: normal; font-display: swap; src: url("/fonts/inter-display-700.woff2") format("woff2"); }
+@font-face { font-family: "Inter Display"; font-weight: 700; font-style: italic; font-display: swap; src: url("/fonts/inter-display-700i.woff2") format("woff2"); }
+:root { --font: "Inter Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; --serif: var(--font); --mono: var(--font); --text: #f4f0e9; }
+body { font-family: var(--font); font-weight: 400; letter-spacing: -0.012em; }
+h1, h2, h3, .tiles .tile h3, .define-word, .flood-line, .hero-word, .faq summary { font-family: var(--font); font-stretch: normal; font-style: normal; text-transform: lowercase; }
+h1, h2 { font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
+h3, .tiles .tile h3 { font-weight: 600; letter-spacing: -0.03em; }
+.champ, .hero h1 .champ { color: var(--text); font-style: italic; font-weight: 700; letter-spacing: -0.055em; margin-left: 0; }
+.slate { font-family: var(--font); letter-spacing: .32em; }
+.lede, .sub, p { letter-spacing: -0.012em; }
+
+/* Editorial stack shared by the hero and the full-bleed band */
+.h-lead { display: block; font-weight: 300; font-size: clamp(22px, 2.6vw, 40px); letter-spacing: -0.045em; line-height: 1.1; }
+.h-lead b { font-weight: 700; }
+.h-word { display: block; font-weight: 700; font-style: italic; font-size: clamp(76px, 11vw, 168px); letter-spacing: -0.055em; line-height: .9; margin: .08em 0 .14em; }
+.h-bracket { font-weight: 500; font-size: clamp(17px, 1.9vw, 28px); letter-spacing: -0.03em; color: var(--text); }
+.h-bracket b { font-weight: 700; }
+.h-bracket i { font-style: italic; }
+
+/* Hero: full-bleed photo, text over a dark fade (replaces the car and jet cut-outs) */
+.hero.hero-bleed { min-height: 100svh; align-items: flex-end; text-align: center; padding-bottom: clamp(64px, 10vh, 120px); }
+.hero.hero-bleed::before { inset: 0; height: auto; opacity: 1; transform: none; mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none;
+  background: url("/media/hero-ferrari.jpg?v=1") 50% 45% / cover no-repeat; }
+.hero.hero-bleed::after { inset: 0; width: auto; height: auto; top: 0; left: 0; opacity: 1; transform: none; mix-blend-mode: normal;
+  background: linear-gradient(180deg, rgba(8,9,11,.55) 0%, rgba(8,9,11,.05) 28%, rgba(8,9,11,.15) 50%, rgba(8,9,11,.82) 82%, #0c0e12 100%); }
+.hero.hero-bleed h1 { max-width: none; font-size: inherit; margin: 0; }
+.hero.hero-bleed .hero-copy { max-width: 980px; }
+.hero.hero-bleed .h-bracket { margin-top: 4px; }
+.hero.hero-bleed .cta-row { margin-top: 30px; }
+@media (max-width: 760px) {
+  .hero.hero-bleed { min-height: 92svh; padding-top: 0; padding-bottom: 64px; }
+  .hero.hero-bleed::before { background: url("/media/hero-ferrari-phone.jpg?v=1") 50% 30% / cover no-repeat; }
+  .hero.hero-bleed .hero-copy { text-align: center; align-items: center; }
+  .hero.hero-bleed .cta-row { justify-content: center; }
+}
