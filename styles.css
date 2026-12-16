@@ -1828,18 +1828,18 @@ h3, .tiles .tile h3 { font-weight: 600; letter-spacing: -0.03em; }
 /* Sticky mobile "Start a project" dock removed (glitchy on iPhone Safari) */
 .dock { display: none !important; }
 
-/* Mobile hero: the same three photos stacked vertically (M4, Ferrari, M2), cross-faded top to bottom */
+/* Mobile hero: the same three photos stacked vertically (M4, Ferrari, M2). Ferrari full width;
+   M4 and M2 shown smaller and centered, uncropped, fading into the Ferrari on every edge. */
 @media (max-width: 760px) {
-  .hero.hero-bleed { padding-top: calc(72px + 98vw); }
+  .hero.hero-bleed { padding-top: calc(72px + 122vw); }
   .hero.hero-bleed::before, .hero.hero-bleed::after { display: none; }
-  .hero-gallery { --h: 56vw; --s: 38vw; --o: 17vw; display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 72px; z-index: 0; pointer-events: none; }
-  .hero-gallery img { display: block; width: 100%; height: var(--h); object-fit: cover; flex: none; position: relative; }
-  .hg-main { z-index: 1;
+  .hero-gallery { --h: 56vw; --sw: 60vw; --o: 18vw; display: flex; flex-direction: column; align-items: center; position: absolute; left: 0; right: 0; top: 72px; z-index: 0; pointer-events: none; }
+  .hero-gallery img { display: block; flex: none; position: relative; object-fit: cover; }
+  .hg-main { width: 100%; height: var(--h); z-index: 1;
     -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 34%, #000 66%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 34%, #000 66%, transparent 100%); }
-  .hg-side { height: var(--s) !important; z-index: 0; opacity: .75; filter: grayscale(.92) brightness(1.2); }
-  .hg-side:first-child { margin-bottom: calc(var(--o) * -1);
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 25%, #000 45%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 25%, #000 45%, transparent 100%); }
-  .hg-side:last-child { margin-top: calc(var(--o) * -1);
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 50%, #000 60%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 50%, #000 60%, transparent 100%); }
+  .hg-side { width: var(--sw); height: calc(var(--sw) * .88); z-index: 0; opacity: .75; filter: grayscale(.92) brightness(1.2);
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 30%, rgba(0,0,0,.75) 45%, rgba(0,0,0,.4) 62%, rgba(0,0,0,.12) 78%, transparent 92%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 30%, rgba(0,0,0,.75) 45%, rgba(0,0,0,.4) 62%, rgba(0,0,0,.12) 78%, transparent 92%); }
+  .hg-side:first-child { margin-bottom: calc(var(--o) * -1); }
+  .hg-side:last-child { margin-top: calc(var(--o) * -1); }
   .hero.hero-bleed .wrap { position: relative; z-index: 1; }
 }
