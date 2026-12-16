@@ -1827,3 +1827,19 @@ h3, .tiles .tile h3 { font-weight: 600; letter-spacing: -0.03em; }
 
 /* Sticky mobile "Start a project" dock removed (glitchy on iPhone Safari) */
 .dock { display: none !important; }
+
+/* Mobile hero: the same three photos stacked vertically (M4, Ferrari, M2), cross-faded top to bottom */
+@media (max-width: 760px) {
+  .hero.hero-bleed { padding-top: calc(72px + 122vw); }
+  .hero.hero-bleed::before, .hero.hero-bleed::after { display: none; }
+  .hero-gallery { --h: 52vw; --o: 14vw; display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 72px; z-index: 0; pointer-events: none; }
+  .hero-gallery img { display: block; width: 100%; height: var(--h); object-fit: cover; flex: none; position: relative; }
+  .hg-main { z-index: 1;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26%, #000 74%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 26%, #000 74%, transparent 100%); }
+  .hg-side { z-index: 0; opacity: .75; filter: grayscale(.92) brightness(1.2); }
+  .hg-side:first-child { margin-bottom: calc(var(--o) * -1);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%); mask-image: linear-gradient(180deg, transparent 0, #000 22%); }
+  .hg-side:last-child { margin-top: calc(var(--o) * -1);
+    -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 55%); mask-image: linear-gradient(0deg, transparent 0, #000 55%); }
+  .hero.hero-bleed .wrap { position: relative; z-index: 1; }
+}
