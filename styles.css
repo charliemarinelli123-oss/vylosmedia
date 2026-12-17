@@ -1840,7 +1840,7 @@ h3, .tiles .tile h3 { font-weight: 600; letter-spacing: -0.03em; }
   .hg-side { width: var(--sw); height: calc(var(--sw) * .7); min-width: 100%; z-index: 0; opacity: .75; filter: grayscale(.92) brightness(1.2);
     mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.25) 8%, rgba(0,0,0,.6) 18%, #000 30%, #000 70%, rgba(0,0,0,.6) 82%, rgba(0,0,0,.25) 92%, transparent 100%), linear-gradient(180deg, transparent 0, #000 24%, #000 72%, transparent 100%);
     mask-composite: intersect; }
-  .hg-side:first-child { margin-bottom: calc(var(--o) * -1); }
+  .hg-side:first-child { margin-bottom: calc(var(--o) * -1); transform: translateY(-7vw); }
   .hg-side:last-child { margin-top: calc(var(--o) * -1); }
   .hero.hero-bleed .wrap { position: relative; z-index: 1; }
 }
