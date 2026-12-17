@@ -1827,3 +1827,20 @@ h3, .tiles .tile h3 { font-weight: 600; letter-spacing: -0.03em; }
 
 /* Sticky mobile "Start a project" dock removed (glitchy on iPhone Safari) */
 .dock { display: none !important; }
+
+/* Mobile hero: the same three photos stacked vertically (M4, Ferrari, M2). Ferrari full width;
+   M4 and M2 at 72% width, centered, uncropped, soft rectangular fades into the Ferrari. */
+@media (max-width: 760px) {
+  .hero.hero-bleed { padding-top: calc(72px + 118vw); }
+  .hero.hero-bleed::before, .hero.hero-bleed::after { display: none; }
+  .hero-gallery { --h: 56vw; --sw: 72vw; --o: 16vw; display: flex; flex-direction: column; align-items: center; position: absolute; left: 0; right: 0; top: 72px; z-index: 0; pointer-events: none; }
+  .hero-gallery img { display: block; flex: none; position: relative; object-fit: cover; }
+  .hg-main { width: 100%; height: var(--h); z-index: 1;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 34%, #000 66%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 34%, #000 66%, transparent 100%); }
+  .hg-side { width: var(--sw); height: calc(var(--sw) * .7); min-width: 100%; z-index: 0; opacity: .75; filter: grayscale(.92) brightness(1.2);
+    mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.25) 8%, rgba(0,0,0,.6) 18%, #000 30%, #000 70%, rgba(0,0,0,.6) 82%, rgba(0,0,0,.25) 92%, transparent 100%), linear-gradient(180deg, transparent 0, #000 24%, #000 72%, transparent 100%);
+    mask-composite: intersect; }
+  .hg-side:first-child { margin-bottom: calc(var(--o) * -1); transform: translateY(-7vw); }
+  .hg-side:last-child { margin-top: calc(var(--o) * -1); }
+  .hero.hero-bleed .wrap { position: relative; z-index: 1; }
+}
