@@ -5,7 +5,7 @@
   var FRAG = [
     'precision highp float;',
     'uniform vec2 uRes;uniform vec2 uLight;uniform float uScroll;',
-    'uniform vec3 uFrom;uniform vec3 uTo;uniform float uCoat;uniform float uLamp;uniform vec4 uMark;uniform sampler2D uTex;uniform float uDim;',   // colors before and after the spray, and how far it has travelled
+    'uniform vec3 uFrom;uniform vec3 uTo;uniform float uCoat;uniform float uDim;',   // colors before and after the spray, and how far it has travelled
     'uniform vec3 uFinish;',                                      // x: blur (satin), y: metallic flake, z: clear coat strength
     'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
     'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}',
@@ -50,30 +50,13 @@
     '  float env=studio(r,k);',
     '  float soft=studio(r,.9);',
     '  float dif=.34+.66*clamp(dot(n,normalize(vec3(.15+uLight.x*.4,.75+uLight.y*.2,.62))),0.,1.);',
-    '  vec3 base=col*col*(.24+1.05*dif*dif)+col*soft*.55;',
+    '  vec3 base=col*col*(.13+.56*dif*dif)+col*soft*.24;',
     '  float fl=noise(gl_FragCoord.xy*.62)*hash(gl_FragCoord.xy);',
     '  base+=col*uFinish.y*pow(fl,5.)*(.15+soft)*2.4;',
     '  float fres=.05+.95*pow(1.-clamp(dot(n,v),0.,1.),4.);',
-    '  vec3 c=base+vec3(1.,.992,.975)*env*(.20+fres*.9)*uFinish.z+vec3(1.)*pow(env,3.)*.34*uFinish.z*(1.-k);',
+    '  vec3 c=base+mix(vec3(1.),col*1.7,.38)*env*(.10+fres*1.05)*uFinish.z+vec3(1.)*pow(env,3.)*.52*uFinish.z*(1.-k);',
     '  c*=1.-.30*smoothstep(.5,1.7,length(p*vec2(.72,1.)));',
-    '  c*=mix(1.,.27,uDim);',                                                  // studio lights down, headlight stays on
-    // The mark: glass light guides set flush in the paint, switched on along their length
-    '  vec2 q=(p-uMark.xy)/uMark.z;vec2 t=vec2(q.x*.5+.5,.5-q.y*.5);',
-    '  if(uMark.w>.002&&t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.){',
-    '    vec3 m=texture2D(uTex,t).rgb;float d=(.5-m.r)*.05;float far=m.b*m.b*.25;',
-    '    float px=1.3/(uRes.y*uMark.z*.5);if(uRes.y<uRes.x*.62)px=1.3/(uRes.x*.31*uMark.z);',
-    '    float inside=1.-smoothstep(-px,px,d);',
-    '    float lit=smoothstep(m.g-.02,m.g+.07,uLamp*1.12-.04);',
-    '    float halo=smoothstep(m.g-.26,m.g+.07,uLamp*1.12-.04);',
-    '    float head=lit*exp(-pow((uLamp*1.12-.04-m.g)/.09,2.));',             // the bright front as it travels
-    '    float show=uMark.w*smoothstep(0.,.08,min(min(t.x,1.-t.x),min(t.y,1.-t.y)));',
-    '    vec3 white=vec3(.92,.965,1.);',
-    '    c*=1.-.45*show*(1.-smoothstep(0.,.006,d))*(1.-inside);',
-    '    c+=white*show*halo*(.34*exp(-far*34.)+.13*exp(-far*11.))*(1.-inside)*(.45+uTo)*(1.+.6*uDim+head*.7);',
-    '    float core=smoothstep(0.,.013,-d);',
-    '    vec3 guide=c*.34+vec3(.05)+vec3(.20)*(1.-smoothstep(.0,.004,abs(d+.002)));',
-    '    guide=mix(guide,mix(white*.93,vec3(1.12),core)+head*.4,lit);',
-    '    c=mix(c,guide,inside*show);}',
+    '  c*=mix(1.,.27,uDim);',                                                  // studio lights down behind text
     '  c*=1.-.45*smoothstep(.80,1.,uv.y);',
     '  c=c/(1.+.22*c);c=pow(c,vec3(1./1.12));',
     '  c+=(hash(gl_FragCoord.xy)-.5)/200.;',
@@ -96,10 +79,10 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     var U = {};
-    ['uRes', 'uLight', 'uScroll', 'uFrom', 'uTo', 'uCoat', 'uLamp', 'uMark', 'uTex', 'uDim', 'uFinish'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    ['uRes', 'uLight', 'uScroll', 'uFrom', 'uTo', 'uCoat', 'uDim', 'uFinish'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
 
     var primer = [.44, .45, .46];
-    var s = { light: [-.5, .1], aim: [-.5, .1], scroll: 0, aimScroll: 0, from: primer, to: primer, coat: 1, dim: 0, aimDim: 0, lamp: 0, show: 0, spot: null, next: 'hero', ready: false, fin: FINISH.gloss.slice(), aimFin: FINISH.gloss };
+    var s = { light: [-.5, .1], aim: [-.5, .1], scroll: 0, aimScroll: 0, from: primer, to: primer, coat: 1, dim: 0, aimDim: 0, fin: FINISH.gloss.slice(), aimFin: FINISH.gloss };
     var visible = true, raf = 0, last = 0, quality = 1, slow = 0, dead = false;
 
     function size() {
@@ -112,25 +95,8 @@
       gl.uniform2f(U.uLight, s.light[0], s.light[1]);
       gl.uniform1f(U.uScroll, s.scroll);
       gl.uniform3fv(U.uFrom, s.from); gl.uniform3fv(U.uTo, s.to);
-      gl.uniform1f(U.uCoat, s.coat); gl.uniform1f(U.uLamp, s.lamp); place(); gl.uniform4f(U.uMark, mark[0], mark[1], mark[2], s.show); gl.uniform1f(U.uDim, s.dim); gl.uniform3fv(U.uFinish, s.fin);
+      gl.uniform1f(U.uCoat, s.coat); gl.uniform1f(U.uDim, s.dim); gl.uniform3fv(U.uFinish, s.fin);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-    }
-    // Where the mark sits, in the shader's own units: x, y, size
-    var mark = [0, 0, 1];
-    function place() {
-      var w = canvas.width, h = canvas.height, tall = w < h, half = tall ? w / h * 1.05 : w / Math.max(h, w * .62), top = tall ? 1.05 : h / Math.max(h, w * .62);
-      if (s.spot === 'contact') mark = [-half * .58, top * .36, .42];
-      else mark = tall ? [.28, -.05, Math.min(.36, half * .85)] : [half * .52, -top * .30, .66];
-    }
-    if (window.VylosMark) {
-      var pic = new Image();
-      pic.onload = function () {
-        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, pic);
-        [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k[0], k[1]); });
-        setTimeout(function () { s.ready = true; wake(); }, still ? 0 : 500);
-      };
-      pic.src = window.VylosMark;
     }
     function near(a, b) { return Math.abs(a - b) < .0008; }
     // Easing is time based, so it looks the same at 60 and 120 frames a second
@@ -145,14 +111,6 @@
       for (i = 0; i < 3; i++) { s.fin[i] += (s.aimFin[i] - s.fin[i]) * a; if (!near(s.fin[i], s.aimFin[i])) busy = true; }
       s.dim += (s.aimDim - s.dim) * a; if (!near(s.dim, s.aimDim)) busy = true;
       if (s.coat < 1) { s.coat = still ? 1 : Math.min(1, s.coat + dt / 1.9); busy = true; }
-if (s.ready) {
-        // Fade the mark out before it moves, then switch it on in the new spot
-        if (s.spot !== s.next) { s.show = still ? 0 : Math.max(0, s.show - dt / .25); if (s.show === 0) { s.spot = s.next; s.lamp = 0; } busy = true; }
-        else if (s.spot !== 'none') {
-          if (s.show < 1) { s.show = still ? 1 : Math.min(1, s.show + dt / .35); busy = true; }
-          else if (s.lamp < 1) { s.lamp = still ? 1 : Math.min(1, s.lamp + dt / 1.5); busy = true; }
-        }
-      }
       draw();
       if (busy) wake(); else last = 0;
     }
@@ -166,7 +124,6 @@ if (s.ready) {
       spray: function (rgb) { s.from = s.coat < .5 ? s.from : s.to; s.to = rgb; s.coat = 0; wake(); },
       light: function (x, y) { s.aim = [x, y]; wake(); },
       dim: function (v) { if (v !== s.aimDim) { s.aimDim = v; wake(); } },
-      mark: function (spot) { if (spot !== s.next) { s.next = spot; wake(); } },
       scroll: function (v) { s.aimScroll = v; wake(); },
       finish: function (n) { s.aimFin = FINISH[n] || FINISH.gloss; wake(); },
       show: function (on) { if (on === visible) return; visible = on; last = 0; if (on) wake(); }
