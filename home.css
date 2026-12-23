@@ -61,10 +61,11 @@ h1{letter-spacing:-.045em}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,2.6vw,38px)}
 
 /* Work: one full-screen world per Reel */
-.work{position:relative;background:var(--world,#444);color:#fff}
+.wash{position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;opacity:0;pointer-events:none;will-change:opacity}
+.wash::before{content:"";position:absolute;inset:0;opacity:var(--light,1);background:radial-gradient(75% 85% at 50% 18%,#ffffff38,#fff0 60%),linear-gradient(180deg,#0000 45%,#00000047)}
+.work{position:relative;color:#fff}
 .work[data-tone=dark]{color:var(--ink)}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1600px}
-.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(75% 85% at 50% 18%,#ffffff38,#fff0 60%),linear-gradient(180deg,#0000 45%,#00000047)}
 .world{position:absolute;inset:0;visibility:hidden}
 .world.on{visibility:visible}
 .half{position:absolute;top:0;left:0;font-family:"Mona Sans","Inter Display",sans-serif;font-weight:620;line-height:.8;letter-spacing:-.038em;white-space:nowrap;will-change:transform;transform-origin:0 0}
@@ -84,7 +85,7 @@ video{opacity:0;transition:opacity .35s}
 
 /* The rest of the feed */
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;padding:0 var(--gut) clamp(28px,3.2vw,48px)}
-.more{background:var(--deep);padding:clamp(88px,9vw,144px) 0 clamp(80px,8vw,128px)}
+.more{color:#fff;padding:clamp(88px,9vw,144px) 0 clamp(80px,8vw,128px)}
 .wall{display:flex;flex-direction:column;gap:clamp(8px,1vw,16px);padding:0 var(--gut)}
 .row{display:flex;gap:clamp(8px,1vw,16px);align-items:flex-start}
 .shot{flex:var(--r) 1 0;text-decoration:none;font-size:15px}

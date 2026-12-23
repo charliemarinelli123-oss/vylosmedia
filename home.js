@@ -1,5 +1,5 @@
 /* Vylos Media home page.
-   The Instagram feed drives everything: the newest Reel mixes the paint color,
+   The Instagram feed drives everything below the hero: each Reel colors its own screen,
    the latest posts become full-screen worlds, the rest fill the wall. */
 (function () {
   'use strict';
@@ -56,11 +56,14 @@
 
   /* ---------- Paint ---------- */
   var paint = window.VylosPaint ? window.VylosPaint($('paint'), still) : null;
+  var RED = [168 / 255, 20 / 255, 40 / 255], deep = [.08, .085, .1];   // the house paint: a deep candy red
   function spray(rgb) {
     var o = toLch(rgb.map(function (v) { return v * 255; }));
-    root.style.setProperty('--deep', css(toRgb({ l: .17, c: Math.min(o.c * .3, .03), h: o.h })));   // the dark sections are a shade of the paint
+    deep = toRgb({ l: .17, c: Math.min(o.c * .3, .03), h: o.h }); root.style.setProperty('--deep', css(deep));   // the dark sections are a shade of the paint
     if (paint) paint.spray(rgb); else document.body.style.background = css(rgb.map(function (v) { return v * .5; }));
   }
+
+  spray(RED);
 
   /* ---------- Playback: one video at a time ---------- */
   var current = null;
@@ -144,12 +147,26 @@
     $('openPost').href = w.post.link;
     $('playToggle').hidden = !w.post.video;
   }
+  // One color layer sits over the paint and carries every change between sections, so none of them has an edge
+  var wash = $('wash'), hero = document.querySelector('.hero'), worldColor = null;
+  function soft(t) { return t * t * (3 - 2 * t); }
+  function blend() {
+    var h = innerHeight, r = work.getBoundingClientRect(), y = 1 - r.top / h;
+    var come = worldColor ? soft(span(y, .12, .92)) : 0;                       // hero paint into the first video's color
+    var end = soft(span(1 - r.bottom / h, 0, .6));                             // last video's color into the dark section
+    var go = soft(span(1 - $('who').getBoundingClientRect().top / h, .05, .8)); // dark section back into the paint
+    var c = worldColor ? worldColor.map(function (v, j) { return v + (deep[j] - v) * end; }) : deep, a = come * (1 - go);
+    wash.style.opacity = a.toFixed(3); wash.style.backgroundColor = css(c); wash.style.setProperty('--light', (1 - end).toFixed(3));
+    hero.style.opacity = worldColor ? (1 - span(y, .4, .82)).toFixed(3) : 1;
+    stage.style.opacity = span(y, .5, .95).toFixed(3); work.dataset.tone = tone(c);
+    return a;
+  }
   function render() {
     var n = worlds.length, i0 = clamp(Math.floor(pos), 0, n - 1), local = pos - i0;
     var k = i0 < n - 1 ? inOut(span(local, .84, 1.0)) : 0;
     var a = worlds[i0].color, b = (worlds[i0 + 1] || worlds[i0]).color;
     var c = [0, 1, 2].map(function (j) { return a[j] + (b[j] - a[j]) * k; });
-    work.style.setProperty('--world', css(c)); work.dataset.tone = tone(c);
+    worldColor = c; blend();
     setLive(k > .5 ? i0 + 1 : i0);
     worlds.forEach(function (w, i) {
       var t = still ? (i === i0 ? .6 : 9) : pos - i;
@@ -258,13 +275,11 @@ if (sum >= target) row = null;
   function noFeed() {
     work.hidden = true; $('more').hidden = true;
     [].forEach.call(document.querySelectorAll('[data-needs-feed]'), function (a) { a.href = 'https://instagram.com/vylosmedia'; });
-    spray(toRgb({ l: .56, c: .012, h: 250 }));
   }
   fetch(document.body.dataset.feed).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     var posts = (Array.isArray(d) ? d : d.posts || []).slice().sort(function (a, b) { return (Date.parse(b.timestamp) || 0) - (Date.parse(a.timestamp) || 0); }).slice(0, 14).map(read).filter(Boolean);
     dress(posts);
     if (!posts.length) return noFeed();
-    spray(posts[0].color);
     work.hidden = false; buildWorlds(posts.slice(0, WORLDS));
     if (posts.length > WORLDS) { $('more').hidden = false; buildWall(posts.slice(WORLDS)); }
     if (location.hash.length > 1) { var h = document.getElementById(location.hash.slice(1)); if (h) h.scrollIntoView(); }
@@ -275,11 +290,11 @@ if (sum >= target) row = null;
   var zones = [].slice.call(document.querySelectorAll('[data-paint]')), queued = false;
   function onScroll() {
     queued = false;
-    var y = scrollY, h = innerHeight, seen = false;
+    var y = scrollY, h = innerHeight, seen = false, cover = blend();
     if (worlds.length) { aim = progress(); if (inStage) wake(); }
     zones.forEach(function (z) { var r = z.getBoundingClientRect(); if (r.bottom > 0 && r.top < h) seen = true; });
     if (paint) {
-      paint.show(seen);
+      seen = seen && cover < .999; paint.show(seen);
       if (seen) {
         paint.dim(y < h * .9 ? 0 : 1);
         paint.scroll(y < h * 1.2 ? y / h * .8 : .04 + .05 * Math.sin(y / h * 1.4));
