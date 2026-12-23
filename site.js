@@ -117,7 +117,7 @@
       $('.title', player).textContent = b.dataset.title;
       pv.src = b.dataset.film;
       pv.setAttribute('aria-label', b.dataset.title);
-      pv.muted = false;
+      pv.muted = b.hasAttribute('data-silent');
       bMute.hidden = b.hasAttribute('data-silent');
       bMute.textContent = 'Mute';
       seek.value = 0;
