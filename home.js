@@ -56,7 +56,7 @@
 
   /* ---------- Paint ---------- */
   var paint = window.VylosPaint ? window.VylosPaint($('paint'), still) : null;
-  var PAINT = [26 / 255, 68 / 255, 114 / 255], deep = [.08, .085, .1];   // the house paint: midnight blue, lit by a champagne lamp
+  var PAINT = [36 / 255, 68 / 255, 106 / 255], deep = [.08, .085, .1];   // the house paint: midnight blue, lit by a champagne lamp
   function spray(rgb) {
     var o = toLch(rgb.map(function (v) { return v * 255; }));
     deep = toRgb({ l: .17, c: Math.min(o.c * .3, .03), h: o.h }); root.style.setProperty('--deep', css(deep));   // the dark sections are a shade of the paint
@@ -64,6 +64,7 @@
   }
 
   spray(PAINT);
+  var badge = window.VylosBadge ? window.VylosBadge($('badge'), PAINT, still) : null;
 
   /* ---------- Playback: one video at a time ---------- */
   var current = null;
@@ -293,6 +294,7 @@ if (sum >= target) row = null;
     var y = scrollY, h = innerHeight, seen = false, cover = blend();
     if (worlds.length) { aim = progress(); if (inStage) wake(); }
     zones.forEach(function (z) { var r = z.getBoundingClientRect(); if (r.bottom > 0 && r.top < h) seen = true; });
+    if (badge) { badge.show(y < h); $('badge').style.opacity = y > h * .2 ? (1 - span(y / h, .3, .6)).toFixed(3) : ''; if (touch) badge.light(-.3 + y / h * 1.2, .1 + y / h); }
     if (paint) {
       seen = seen && cover < .999; paint.show(seen);
       if (seen) {
@@ -303,7 +305,7 @@ if (sum >= target) row = null;
   }
   addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);
-  if (paint && !still && !touch) addEventListener('pointermove', function (e) { paint.light(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); }, { passive: true });
+  if (paint && !still && !touch) addEventListener('pointermove', function (e) { var x = e.clientX / innerWidth * 2 - 1, y = 1 - e.clientY / innerHeight * 2; paint.light(x, y); if (badge) badge.light(x, y); }, { passive: true });
   onScroll();
 
   /* ---------- Headline: each letter comes on in turn, in step with the headlight ---------- */
