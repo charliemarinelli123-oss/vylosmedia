@@ -30,6 +30,9 @@ button,input,textarea{font:inherit;color:inherit}
 .skip{position:fixed;left:16px;top:-80px;z-index:50;background:var(--ink);padding:12px 18px;border-radius:10px}
 .skip:focus{top:16px}
 .paint{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1;display:block}
+/* The badge is fixed to the paint, so the page's color layer passes over both */
+.badge{position:fixed;z-index:-1;right:calc(var(--gut) + 1vw);bottom:clamp(30px,5vw,80px);width:clamp(150px,14.5vw,230px);height:clamp(150px,14.5vw,230px);opacity:0;transition:opacity .6s;pointer-events:none}
+.badge.on{opacity:1}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:0;border-radius:12px;background:var(--glass);box-shadow:var(--rim),0 10px 26px -12px #000000b3;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);color:#fff;font-size:15px;font-weight:500;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .3s,box-shadow .3s}
 .btn:hover{background-color:#ffffff24}
@@ -51,9 +54,6 @@ button,input,textarea{font:inherit;color:inherit}
 .hero{position:relative;min-height:100vh;min-height:100svh;padding:110px var(--gut) clamp(32px,4.4vw,64px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
 h1{letter-spacing:-.045em}
 .lead{display:block;font-size:clamp(22px,2.5vw,38px);font-weight:300;line-height:1.1}
-/* The mark switches on like a daytime running light: from the tip up, then stays plain white */
-.drl{position:absolute;right:calc(var(--gut) + 2vw);bottom:clamp(48px,7vw,104px);width:clamp(96px,9.5vw,150px);aspect-ratio:1;-webkit-mask:url(media/mark-white.svg) center/contain no-repeat;mask:url(media/mark-white.svg) center/contain no-repeat;background:linear-gradient(to top,#fff 45%,#ffffff24 55%) 0 0/100% 230% no-repeat;animation:drl 1.3s .5s cubic-bezier(.4,0,.2,1) both}
-@keyframes drl{from{background-position:0 0}to{background-position:0 100%}}
 .led{display:block;position:relative;font-size:clamp(72px,10vw,164px);font-weight:700;font-style:italic;letter-spacing:-.055em;line-height:.98;margin-left:-.03em}
 .led i{font-style:inherit;color:#ffffff2e}
 .led.on i{animation:ignite .55s calc(var(--i)*85ms) linear both}
@@ -101,7 +101,7 @@ video{opacity:0;transition:opacity .35s}
 .bay-media{position:absolute;inset:0}
 .bay-media .frost{inset:-8%;width:116%;height:116%;max-width:none;filter:blur(22px) brightness(.72) saturate(1.2);transition:opacity .6s}
 .bay.open .frost{opacity:0}
-.bay-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#000000d1)}
+.bay-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 24%,#00000080 62%,#000000db)}
 /* A reflection that follows the cursor across the glass */
 .bay::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(260px circle at var(--mx,50%) var(--my,-20%),#ffffff3d,#fff0);opacity:0;transition:opacity .4s;pointer-events:none}
 .bay:hover::before{opacity:1}
@@ -141,16 +141,16 @@ form .btn{min-height:54px;font-size:16px}
   .links{position:absolute;inset:calc(100% + 8px) 0 auto;flex-direction:column;gap:0;padding:14px 20px;border-radius:18px;background:#17191cf5;box-shadow:inset 0 1px 0 #ffffff33,inset 0 0 0 1px #ffffff17,var(--lift);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .35s var(--glide),visibility .25s}
   .links a{font-size:24px;letter-spacing:-.03em;padding:12px 0;color:#fff}
   .nav.open .links{visibility:visible;opacity:1;transform:none}
-  .drl{position:static;width:60px;margin-bottom:22px}
+  .badge{position:absolute;right:calc(var(--gut) - 14px);bottom:auto;top:calc(100svh - 470px);width:132px;height:132px}
   .led{font-size:clamp(64px,20.5vw,150px)}
   .dock-btn{min-width:84px}
   .strip button{width:38px}.strip button[aria-current=true]{width:52px}
   .bays{flex-direction:column;height:660px}
   .bay.open{flex-grow:4.2}
   .bay h3{inset:auto 20px 18px}.bay p{left:20px;bottom:18px;font-size:15px;width:calc(100% - 40px)}
-  .bay.open h3{transform:translateY(-86px)}
+  .bay.open h3{transform:translateY(-104px)}
   .contact{grid-template-columns:minmax(0,1fr);align-items:start}
 }
 @media (max-width:520px){form{grid-template-columns:minmax(0,1fr)}.dock-btn{min-width:76px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.led i{color:#fff}.drl{background-position:0 100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.led i{color:#fff}}
 @media (prefers-reduced-transparency:reduce){.nav,.dock,form,.btn:not(.lit){background:#1c1e22;-webkit-backdrop-filter:none;backdrop-filter:none}}
