@@ -8,8 +8,6 @@
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var touch = matchMedia('(hover: none)').matches;
   var saveData = !!(navigator.connection && navigator.connection.saveData);
-  // Posts that should never show here: add the code from the Instagram link (instagram.com/reel/CODE/)
-  var SKIP = [];
   var WORLDS = 4, nav = $('nav');
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var span = function (t, a, b) { return clamp((t - a) / (b - a), 0, 1); };
@@ -53,35 +51,8 @@
     return toRgb({ l: clamp(o.l, .36, .66), c: Math.min(o.c, .15), h: o.h });
   }
 
-  /* ---------- Names: read the vehicle out of the caption ---------- */
-  var MAKES = [
-    ['BMW', /\b(?:bmw\s*)?(m[2-8]\s*(?:cs|comp(?:etition)?|csl)?|i8|z4)\b/i, /\bbmw/i],
-    ['Porsche', /\b(gt[234](?:\s?rs)?|9(?:11|18|64|92|93|97)|taycan|cayman|carrera|turbo\s?s)\b/i, /\bporsche/i],
-    ['Ferrari', /\b(296|f8|sf90|488|458|812|360|f40|f50|roma|purosangue)\b/i, /\bferrari/i],
-    ['Lamborghini', /\b(hurac[aá]n|aventador|urus|revuelto|gallardo)\b/i, /\blambo/i],
-    ['Mercedes', /\b(?:amg\s*)?(e55|e63|c63|g63|g\s?wagon|sls|gt\s?black|amg(?:\s?gt)?)\b/i, /\b(mercedes|amg)/i],
-    ['McLaren', /\b(720s|765lt|750s|artura|p1|senna|600lt)\b/i, /\bmclaren/i],
-    ['Audi', /\b(r8|rs\s?\d|s\d)\b/i, /\baudi/i],
-    ['Lexus', /\b(lfa|lc\s?500|rc\s?f|is\s?\d{3})\b/i, /\blexus/i],
-    ['Nissan', /\b(gt-?r|r3[2-5]|350z|370z)\b/i, /\b(nissan|gt-?r)\b/i],
-    ['Toyota', /\b(supra|gr86)\b/i, /\b(toyota|supra)/i],
-    ['Aston Martin', /\b(vantage|dbs|db1[12]|valkyrie)\b/i, /\baston/i],
-    ['Bentley', /\b(continental|bentayga)\b/i, /\bbentley/i],
-    ['Rolls-Royce', /\b(ghost|cullinan|wraith|spectre|phantom)\b/i, /\brolls/i],
-    ['Corvette', /\b(c[678]|z06|zr1)\b/i, /\bcorvette/i]
-  ];
-  function tidy(s) {
-    s = s.replace(/competition/i, 'Comp').replace(/\s+/g, ' ').trim();
-    return s.length <= 3 || /\d/.test(s) ? s.toUpperCase().replace(/COMP$/, 'Comp') : s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
-  }
-  function name(caption) {
-    var text = (caption || '').replace(/([a-z])(?=[A-Z])/g, '$1 '), i, m;
-    for (i = 0; i < MAKES.length; i++) if (MAKES[i][2].test(text) && (m = text.match(MAKES[i][1]))) return [MAKES[i][0], tidy(m[1])];
-    for (i = 0; i < MAKES.length; i++) if (MAKES[i][2].test(text)) return [MAKES[i][0], 'Film'];
-    for (i = 0; i < 4; i++) if ((m = text.match(MAKES[i][1])) && /[a-z]/i.test(m[1])) return [MAKES[i][0], tidy(m[1])];
-    var w = text.split('\n')[0].replace(/[#@]\S+/g, '').replace(/[^\p{L}\p{N}\s'’-]/gu, '').trim().split(/\s+/).filter(Boolean).slice(0, 2);
-    return w.length === 2 && w.join('').length <= 16 ? [w[0].charAt(0).toUpperCase() + w[0].slice(1), w[1]] : ['Vylos', 'Film'];
-  }
+  /* ---------- The words each Reel splits apart. They suit any video, so the feed can change freely ---------- */
+  var WORDS = [['every', 'frame'], ['every', 'detail'], ['every', 'angle'], ['every', 'second']];
 
   /* ---------- Paint ---------- */
   var paint = window.VylosPaint ? window.VylosPaint($('paint'), still) : null;
@@ -217,12 +188,12 @@
     stage.appendChild(probe);
     posts.forEach(function (p, i) {
       var el = document.createElement('article'); el.className = 'world';
-      var h3 = document.createElement('h3'); h3.className = 'sr'; h3.textContent = p.name.join(' '); el.appendChild(h3);
-      var halves = p.name.map(function (t) { var s = document.createElement('span'); s.className = 'half'; s.setAttribute('aria-hidden', 'true'); s.textContent = t; el.appendChild(s); return { el: s, text: t }; });
+      var h3 = document.createElement('h3'); h3.className = 'sr'; h3.textContent = p.title; el.appendChild(h3);
+      var halves = WORDS[i % WORDS.length].map(function (t) { var s = document.createElement('span'); s.className = 'half'; s.setAttribute('aria-hidden', 'true'); s.textContent = t; el.appendChild(s); return { el: s, text: t }; });
       var reel = document.createElement('div'); reel.className = 'reel'; media(reel, p, i > 0); el.appendChild(reel);
       $('worlds').appendChild(el);
       worlds.push({ el: el, reel: reel, halves: halves, post: p, color: p.color });
-      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', p.name.join(' '));
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Video ' + (i + 1) + ': ' + p.title);
       var im = document.createElement('img'); im.src = p.small; im.alt = ''; b.appendChild(im);
       b.addEventListener('click', function () { goTo(i); });
       $('strip').appendChild(b);
@@ -244,10 +215,8 @@
     var wall = $('wall'), shots = posts.map(function (p) {
       var a = document.createElement('a'); a.className = 'shot'; a.href = p.link; a.target = '_blank'; a.rel = 'noopener';
       a.style.setProperty('--r', p.ratio.toFixed(4)); a.style.setProperty('--c', css(p.color)); a.r = p.ratio;
-      a.setAttribute('aria-label', p.name.join(' ') + ', view on Instagram');
+      a.setAttribute('aria-label', p.title + ', view on Instagram');
       var f = document.createElement('span'); f.className = 'frame'; media(f, p, true); a.appendChild(f);
-      var n = document.createElement('span'); n.className = 'name'; n.textContent = p.name.join(' ');
-      var e = document.createElement('em'); e.textContent = 'Instagram'; n.appendChild(e); a.appendChild(n);
       if (p.video && !still) {
         if (touch) a.addEventListener('click', function (ev) { if (current !== a) { ev.preventDefault(); play(a); } });
         else {
@@ -283,7 +252,7 @@ if (sum >= target) row = null;
     return {
       big: poster, small: small.mediaUrl || poster, video: p.mediaType === 'VIDEO' ? p.mediaUrl : '', link: p.permalink || 'https://instagram.com/vylosmedia',
       ratio: clamp(big.width && big.height ? big.width / big.height : 9 / 16, 9 / 16, 16 / 9),
-      line: cap.split('\n')[0].replace(/#\S+/g, '').trim(), name: name(p.caption || cap), color: mix(p.colorPalette)
+      title: cap.split('\n')[0].replace(/#\S+/g, '').trim().slice(0, 80) || 'Recent Reel', caption: cap, color: mix(p.colorPalette)
     };
   }
   function noFeed() {
@@ -292,7 +261,7 @@ if (sum >= target) row = null;
     spray(toRgb({ l: .56, c: .012, h: 250 }));
   }
   fetch(document.body.dataset.feed).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-    var posts = (Array.isArray(d) ? d : d.posts || []).filter(function (p) { return !SKIP.some(function (k) { return (p.permalink || '').indexOf(k) > -1; }); }).slice(0, 14).map(read).filter(Boolean);
+    var posts = (Array.isArray(d) ? d : d.posts || []).slice(0, 14).map(read).filter(Boolean);
     if (!posts.length) return noFeed();
     spray(posts[0].color); dress(posts);
     work.hidden = false; buildWorlds(posts.slice(0, WORLDS));
@@ -312,6 +281,7 @@ if (sum >= target) row = null;
       paint.show(seen);
       if (seen) {
         paint.dim(y < h * .9 ? 0 : 1);
+        paint.mark(y < h * .9 ? 'hero' : innerWidth > 900 && $('contact').getBoundingClientRect().top < h * .45 ? 'contact' : 'none');
         paint.scroll(y < h * 1.2 ? y / h * .8 : .04 + .05 * Math.sin(y / h * 1.4));
       }
     }
@@ -324,7 +294,7 @@ if (sum >= target) row = null;
   /* ---------- Headline: each letter comes on in turn, in step with the headlight ---------- */
   var led = $('led');
   led.innerHTML = '<span class="sr">' + led.textContent + '</span>' + led.textContent.split('').map(function (c, i) { return '<i aria-hidden="true" style="--i:' + i + '">' + c + '</i>'; }).join('');
-  setTimeout(function () { led.classList.add('on'); if (paint) paint.ignite(); }, still ? 0 : 900);
+  setTimeout(function () { led.classList.add('on'); }, still ? 0 : 900);
 
   /* ---------- Who we work with: three frosted glass bays, the open one clears ---------- */
   var bays = [].slice.call(document.querySelectorAll('.bay')), whoSeen = false;
@@ -340,8 +310,12 @@ if (sum >= target) row = null;
   });
   if (!touch) $('bays').addEventListener('pointermove', function (e) { var b = e.target.closest('.bay'); if (!b) return; var r = b.getBoundingClientRect(); b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
   function dress(posts) {
+    // The detail bay shows the newest ceramic, PPF or detailing Reel; the others take the newest of the rest
+    var craft = posts.filter(function (p) { return /ceramic|\bppf\b|paint protection|coating|detailing|\bwrap/i.test(p.caption); })[0] || posts[0];
+    var rest = posts.filter(function (p) { return p !== craft; });
+    var picks = [rest[0] || craft, craft, rest[1] || craft];
     bays.forEach(function (b, i) {
-      var p = posts[(i + 1) % posts.length], m = document.createElement('div'), f = document.createElement('img');
+      var p = picks[i], m = document.createElement('div'), f = document.createElement('img');
       m.className = 'bay-media'; media(m, p, true); f.src = p.small; f.alt = ''; f.className = 'frost'; f.loading = 'lazy'; m.appendChild(f); b.insertBefore(m, b.firstChild);
     });
     new IntersectionObserver(function (e) {

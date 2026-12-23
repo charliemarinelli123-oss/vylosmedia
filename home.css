@@ -82,13 +82,10 @@ video{opacity:0;transition:opacity .35s}
 /* The rest of the feed */
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;padding:0 var(--gut) clamp(28px,3.2vw,48px)}
 .more{background:var(--deep);padding:clamp(88px,9vw,144px) 0 clamp(80px,8vw,128px)}
-.wall{display:flex;flex-direction:column;gap:clamp(18px,2vw,30px);padding:0 var(--gut)}
+.wall{display:flex;flex-direction:column;gap:clamp(8px,1vw,16px);padding:0 var(--gut)}
 .row{display:flex;gap:clamp(8px,1vw,16px);align-items:flex-start}
 .shot{flex:var(--r) 1 0;text-decoration:none;font-size:15px}
 .frame{display:block;position:relative;aspect-ratio:var(--r);border-radius:14px;overflow:hidden;background:var(--c,#333);box-shadow:var(--lift)}
-.name{display:flex;justify-content:space-between;gap:12px;padding:12px 2px 0;white-space:nowrap;color:var(--soft)}
-.name em{font-style:normal;opacity:0;transition:opacity .25s}
-.shot:hover em,.shot:focus-visible em,.shot.playing em{opacity:1}
 
 /* Who we work with */
 .who{padding:clamp(96px,10vw,160px) 0 clamp(72px,7vw,110px)}
@@ -146,7 +143,6 @@ form .btn{min-height:54px;font-size:16px}
   .bay h3{inset:auto 20px 18px}.bay p{left:20px;bottom:18px;font-size:15px;width:calc(100% - 40px)}
   .bay.open h3{transform:translateY(-86px)}
   .contact{grid-template-columns:minmax(0,1fr);align-items:start}
-  .name em{display:none}
 }
 @media (max-width:520px){form{grid-template-columns:minmax(0,1fr)}.dock-btn{min-width:76px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.led i{color:#fff;text-shadow:0 0 .42em #d6e7ff61}}
