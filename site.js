@@ -102,14 +102,11 @@
   /* Player */
   var openFilm = function () {};
   if (player) {
-    var pv = $('video', player), seek = $('.seek', player), time = $('.time', player), dragging = false, frame, opener, wait;
+    var pv = $('video', player), seek = $('.seek', player), dragging = false, frame, opener, wait;
     var bPlay = $('[data-act=play]', player), bMute = $('[data-act=mute]', player);
-    var clock = function (s) { s = Math.floor(s || 0); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
     var tick = function () {
       if (pv.duration && !dragging) seek.value = pv.currentTime / pv.duration * 1000;
       seek.style.setProperty('--p', seek.value / 10 + '%');
-      var t = clock(pv.currentTime) + ' / ' + clock(pv.duration);
-      if (time.textContent !== t) time.textContent = t;
       if (player.open) frame = requestAnimationFrame(tick);
     };
     openFilm = function (b) {
