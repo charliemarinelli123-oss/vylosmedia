@@ -262,13 +262,14 @@ if (sum >= target) row = null;
   }
   fetch(document.body.dataset.feed).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     var posts = (Array.isArray(d) ? d : d.posts || []).slice().sort(function (a, b) { return (Date.parse(b.timestamp) || 0) - (Date.parse(a.timestamp) || 0); }).slice(0, 14).map(read).filter(Boolean);
+    dress(posts);
     if (!posts.length) return noFeed();
-    spray(posts[0].color); dress(posts);
+    spray(posts[0].color);
     work.hidden = false; buildWorlds(posts.slice(0, WORLDS));
     if (posts.length > WORLDS) { $('more').hidden = false; buildWall(posts.slice(WORLDS)); }
     if (location.hash.length > 1) { var h = document.getElementById(location.hash.slice(1)); if (h) h.scrollIntoView(); }
     onScroll();
-  }).catch(noFeed);
+  }).catch(function () { noFeed(); if (!document.querySelector('.bay-media')) dress([]); });
 
   /* ---------- Scroll: paint visibility, navigation color, light position ---------- */
   var zones = [].slice.call(document.querySelectorAll('[data-paint]')), queued = false;
@@ -281,7 +282,6 @@ if (sum >= target) row = null;
       paint.show(seen);
       if (seen) {
         paint.dim(y < h * .9 ? 0 : 1);
-        paint.mark(y < h * .9 ? 'hero' : innerWidth > 900 && $('contact').getBoundingClientRect().top < h * .45 ? 'contact' : 'none');
         paint.scroll(y < h * 1.2 ? y / h * .8 : .04 + .05 * Math.sin(y / h * 1.4));
       }
     }
@@ -310,12 +310,10 @@ if (sum >= target) row = null;
   });
   if (!touch) $('bays').addEventListener('pointermove', function (e) { var b = e.target.closest('.bay'); if (!b) return; var r = b.getBoundingClientRect(); b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
   function dress(posts) {
-    // The detail bay shows the newest ceramic, PPF or detailing Reel; the others take the newest of the rest
-    var craft = posts.filter(function (p) { return /ceramic|\bppf\b|paint protection|coating|detailing|\bwrap/i.test(p.caption); })[0] || posts[0];
-    var rest = posts.filter(function (p) { return p !== craft; });
-    var picks = [rest[0] || craft, craft, rest[1] || craft];
+    // Each panel plays its own fixed video, named in the page. One without a video borrows the newest Reel.
     bays.forEach(function (b, i) {
-      var p = picks[i], m = document.createElement('div'), f = document.createElement('img');
+      var n = b.dataset.video, p = n ? { big: n + '.jpg', small: n + '-small.jpg', video: n + '.mp4' } : posts[0]; if (!p) return;
+      var m = document.createElement('div'), f = document.createElement('img');
       m.className = 'bay-media'; media(m, p, true); f.src = p.small; f.alt = ''; f.className = 'frost'; f.loading = 'lazy'; m.appendChild(f); b.insertBefore(m, b.firstChild);
     });
     new IntersectionObserver(function (e) {
