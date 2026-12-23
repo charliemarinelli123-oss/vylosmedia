@@ -261,7 +261,7 @@ if (sum >= target) row = null;
     spray(toRgb({ l: .56, c: .012, h: 250 }));
   }
   fetch(document.body.dataset.feed).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-    var posts = (Array.isArray(d) ? d : d.posts || []).slice(0, 14).map(read).filter(Boolean);
+    var posts = (Array.isArray(d) ? d : d.posts || []).slice().sort(function (a, b) { return (Date.parse(b.timestamp) || 0) - (Date.parse(a.timestamp) || 0); }).slice(0, 14).map(read).filter(Boolean);
     if (!posts.length) return noFeed();
     spray(posts[0].color); dress(posts);
     work.hidden = false; buildWorlds(posts.slice(0, WORLDS));
