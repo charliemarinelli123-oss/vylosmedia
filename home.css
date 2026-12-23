@@ -30,9 +30,8 @@ button,input,textarea{font:inherit;color:inherit}
 .skip{position:fixed;left:16px;top:-80px;z-index:50;background:var(--ink);padding:12px 18px;border-radius:10px}
 .skip:focus{top:16px}
 .paint{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1;display:block}
-/* The badge is fixed to the paint, so the page's color layer passes over both */
-.badge{position:fixed;z-index:-1;right:calc(var(--gut) + 1vw);bottom:clamp(30px,5vw,80px);width:clamp(150px,14.5vw,230px);height:clamp(150px,14.5vw,230px);opacity:0;transition:opacity .6s;pointer-events:none}
-.badge.on{opacity:1}
+/* The logo is fixed to the paint, so the page's color layer passes over both */
+.badge{position:fixed;z-index:-1;right:calc(var(--gut) + 2vw);bottom:clamp(48px,7vw,104px);width:clamp(96px,9.2vw,146px);height:auto;filter:drop-shadow(0 0 5px #ffffff4d) drop-shadow(0 0 20px #bcd3f259);pointer-events:none}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:0;border-radius:12px;background:var(--glass);box-shadow:var(--rim),0 10px 26px -12px #000000b3;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);color:#fff;font-size:15px;font-weight:500;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .3s,box-shadow .3s}
 .btn:hover{background-color:#ffffff24}
@@ -141,7 +140,7 @@ form .btn{min-height:54px;font-size:16px}
   .links{position:absolute;inset:calc(100% + 8px) 0 auto;flex-direction:column;gap:0;padding:14px 20px;border-radius:18px;background:#17191cf5;box-shadow:inset 0 1px 0 #ffffff33,inset 0 0 0 1px #ffffff17,var(--lift);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .35s var(--glide),visibility .25s}
   .links a{font-size:24px;letter-spacing:-.03em;padding:12px 0;color:#fff}
   .nav.open .links{visibility:visible;opacity:1;transform:none}
-  .badge{position:absolute;right:calc(var(--gut) - 14px);bottom:auto;top:calc(100svh - 470px);width:132px;height:132px}
+  .badge{position:absolute;right:calc(var(--gut) + 4px);bottom:auto;top:calc(100svh - 440px);width:78px}
   .led{font-size:clamp(64px,20.5vw,150px)}
   .dock-btn{min-width:84px}
   .strip button{width:38px}.strip button[aria-current=true]{width:52px}
