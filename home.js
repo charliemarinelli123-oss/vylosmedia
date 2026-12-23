@@ -56,14 +56,14 @@
 
   /* ---------- Paint ---------- */
   var paint = window.VylosPaint ? window.VylosPaint($('paint'), still) : null;
-  var RED = [168 / 255, 20 / 255, 40 / 255], deep = [.08, .085, .1];   // the house paint: a deep candy red
+  var PAINT = [26 / 255, 68 / 255, 114 / 255], deep = [.08, .085, .1];   // the house paint: midnight blue, lit by a champagne lamp
   function spray(rgb) {
     var o = toLch(rgb.map(function (v) { return v * 255; }));
     deep = toRgb({ l: .17, c: Math.min(o.c * .3, .03), h: o.h }); root.style.setProperty('--deep', css(deep));   // the dark sections are a shade of the paint
     if (paint) paint.spray(rgb); else document.body.style.background = css(rgb.map(function (v) { return v * .5; }));
   }
 
-  spray(RED);
+  spray(PAINT);
 
   /* ---------- Playback: one video at a time ---------- */
   var current = null;
