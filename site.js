@@ -102,7 +102,7 @@
   /* Player */
   var openFilm = function () {};
   if (player) {
-    var pv = $('video', player), seek = $('.seek', player), time = $('.time', player), dragging = false, frame, opener;
+    var pv = $('video', player), seek = $('.seek', player), time = $('.time', player), dragging = false, frame, opener, wait;
     var bPlay = $('[data-act=play]', player), bMute = $('[data-act=mute]', player);
     var clock = function (s) { s = Math.floor(s || 0); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
     var tick = function () {
@@ -115,6 +115,8 @@
     openFilm = function (b) {
       opener = b;
       $('.title', player).textContent = b.dataset.title;
+      pv.poster = b.dataset.still || $('img', b).src;
+      pv.preload = 'auto';
       pv.src = b.dataset.film;
       pv.setAttribute('aria-label', b.dataset.title);
       pv.muted = b.hasAttribute('data-silent');
@@ -125,10 +127,18 @@
       document.documentElement.style.overflow = 'hidden';
       if (film) film.pause();
       $$('.frame').forEach(stop);
-      play(pv);
+      /* Hold on the still until enough has loaded to play without stopping */
+      bPlay.textContent = 'Loading';
+      clearTimeout(wait);
+      wait = setTimeout(begin, 6000);
       cancelAnimationFrame(frame); tick();
     };
-    var toggle = function () { pv.paused ? play(pv) : pv.pause(); };
+    var begin = function () { clearTimeout(wait); wait = 0; if (player.open) play(pv); };
+    pv.addEventListener('canplaythrough', function () { if (wait) begin(); });
+    var toggle = function () {
+      if (wait) return begin();
+      pv.paused ? play(pv) : pv.pause();
+    };
     pv.addEventListener('play', function () { bPlay.textContent = 'Pause'; });
     pv.addEventListener('pause', function () { bPlay.textContent = 'Play'; });
     pv.addEventListener('click', function (e) {
@@ -145,7 +155,8 @@
     seek.addEventListener('input', function () { dragging = true; if (pv.duration) pv.currentTime = seek.value / 1000 * pv.duration; });
     seek.addEventListener('change', function () { dragging = false; });
     player.addEventListener('close', function () {
-      pv.pause(); pv.removeAttribute('src'); pv.load();
+      clearTimeout(wait); wait = 0;
+      pv.pause(); pv.removeAttribute('src'); pv.removeAttribute('poster'); pv.load();
       document.documentElement.style.overflow = '';
       if (film) runHero();
       opener.focus({ preventScroll: true });
