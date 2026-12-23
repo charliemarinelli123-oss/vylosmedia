@@ -6,39 +6,46 @@
   <title>Privacy Policy | Vylos Media</title>
   <meta name="description" content="How Vylos Media handles the information you send through vylosmedia.com.">
   <link rel="canonical" href="https://vylosmedia.com/privacy/">
-  <meta name="theme-color" content="#0e1116">
-  <script>document.documentElement.dataset.theme='dark';try{if(sessionStorage.getItem('pt')){sessionStorage.removeItem('pt');document.documentElement.classList.add('pt-in')}}catch(e){}</script>
+  <meta name="theme-color" content="#070708">
+  <script>document.documentElement.className='js'</script>
   <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
   <link rel="icon" href="/favicon.png?v=4" type="image/png" sizes="256x256">
   <link rel="apple-touch-icon" href="/icon.jpg">
-  <link rel="preload" href="/fonts/inter-display-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/inter-display-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=202612160200">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css?v=202612230100">
 </head>
-<body>
+<body class="inner">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="/" aria-label="Vylos Media home">
-      <img src="/media/mark-white.png?v=1" alt="" width="28" height="28">
-      <span translate="no">Vylos Media</span>
-    </a>
-    <nav class="nav-links" id="site-nav" aria-label="Main">
+<header class="nav solid">
+  <div class="wrap">
+    <a class="word" href="/" translate="no">Vylos Media</a>
+    <nav aria-label="Main">
+      <a href="/#work">Work</a>
       <a href="/pricing/">Pricing</a>
       <a href="/faq/">FAQ</a>
       <a href="/about/">About</a>
+      <a class="btn" href="/#contact">Inquire</a>
     </nav>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <a class="btn btn-dark btn-sm" href="/#contact">Start a project</a>
+    <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
   </div>
 </header>
+<div class="drawer" id="drawer">
+  <ul>
+    <li><a style="--i:0" href="/#work">Work</a></li>
+    <li><a style="--i:1" href="/pricing/">Pricing</a></li>
+    <li><a style="--i:2" href="/faq/">FAQ</a></li>
+    <li><a style="--i:3" href="/about/">About</a></li>
+    <li><a style="--i:4" href="/#contact">Inquire</a></li>
+  </ul>
+  <p class="mono">charlie@vylosmedia.com</p>
+</div>
 
 <main id="main">
   <section class="legal">
     <div class="wrap">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated October 29, 2026</p>
+      <p class="updated">Last updated December 22, 2026</p>
       <p>This policy explains what information Vylos Media collects through vylosmedia.com and how it is used. If you have any questions, email <a href="mailto:charlie@vylosmedia.com">charlie@vylosmedia.com</a>.</p>
 
       <h2>What we collect</h2>
@@ -51,7 +58,6 @@
       <h2>Services that help run the site</h2>
       <ul>
         <li><strong>Formspree</strong> receives contact form submissions and forwards them to our inbox.</li>
-        <li><strong>Behold</strong> provides the feed of our latest Instagram posts, so your browser loads those images from Behold and Instagram.</li>
         <li><strong>GitHub Pages</strong> hosts the site and may keep standard server logs, such as IP addresses, for security.</li>
       </ul>
       <p>Each of these services handles data under its own privacy policy.</p>
@@ -78,19 +84,18 @@
 </main>
 
 <footer class="footer">
-  <div class="wrap footer-inner">
-    <div class="brand"><img src="/media/mark-white.png?v=1" alt="" width="24" height="24"><span translate="no">Vylos Media</span></div>
-    <p class="copyright">© <span id="year">2026</span> Vylos Media</p>
-    <div class="footer-links">
-      <a href="/#contact">Contact</a>
+  <div class="wrap mono">
+    <p>© 2026 Vylos Media</p>
+    <nav aria-label="Footer">
+      <a href="/pricing/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/about/">About</a>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
-    </div>
+    </nav>
   </div>
 </footer>
 
-
-<script src="/vendor/lenis.min.js?v=202612160200" defer></script>
-<script src="/main.js?v=202612160200" defer></script>
+<script src="/site.js?v=202612230100" defer></script>
 </body>
 </html>

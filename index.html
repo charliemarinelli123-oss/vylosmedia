@@ -8,8 +8,8 @@
   <meta name="description" content="Vylos Media is a San Diego video production company making custom video for dealerships and automotive brands. Short-form and long-form video, filmed, edited and color graded around your goals.">
   <link rel="canonical" href="https://vylosmedia.com/">
   <meta name="google-site-verification" content="pb1WV-kYrGnPI3rAfYI_kziIwt6s2aZzFb0LGOHTSVI">
-  <meta name="theme-color" content="#0e1116">
-  <script>document.documentElement.dataset.theme='dark';try{if(sessionStorage.getItem('pt')){sessionStorage.removeItem('pt');document.documentElement.classList.add('pt-in')}}catch(e){}</script>
+  <meta name="theme-color" content="#070708">
+  <script>document.documentElement.className='js'</script>
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vylosmedia.com/">
   <meta property="og:site_name" content="Vylos Media">
@@ -22,12 +22,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
   <link rel="icon" href="/favicon.png?v=4" type="image/png" sizes="256x256">
-  <link rel="apple-touch-icon" href="icon.jpg">
-  <link rel="preconnect" href="https://feeds.behold.so" crossorigin>
-  <link rel="preload" href="/fonts/inter-display-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/inter-display-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=202612160200">
-  <link rel="preload" as="image" href="/media/hero-ferrari-wide.jpg?v=2">
+  <link rel="apple-touch-icon" href="/icon.jpg">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css?v=202612230100">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -197,130 +194,239 @@
   </script>
 </head>
 <body>
-<a class="skip" href="#top">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#top" aria-label="Vylos Media home">
-      <img src="/media/mark-white.png?v=1" alt="" width="28" height="28">
-      <span translate="no">Vylos Media</span>
-    </a>
-    <nav class="nav-links" id="site-nav" aria-label="Main">
+<header class="nav">
+  <div class="wrap">
+    <a class="word" href="/" translate="no">Vylos Media</a>
+    <nav aria-label="Main">
+      <a href="/#work">Work</a>
       <a href="/pricing/">Pricing</a>
       <a href="/faq/">FAQ</a>
       <a href="/about/">About</a>
+      <a class="btn" href="#contact">Inquire</a>
     </nav>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <a class="btn btn-dark btn-sm" href="#contact">Start a project</a>
+    <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
   </div>
 </header>
+<div class="drawer" id="drawer">
+  <ul>
+    <li><a style="--i:0" href="/#work">Work</a></li>
+    <li><a style="--i:1" href="/pricing/">Pricing</a></li>
+    <li><a style="--i:2" href="/faq/">FAQ</a></li>
+    <li><a style="--i:3" href="/about/">About</a></li>
+    <li><a style="--i:4" href="/#contact">Inquire</a></li>
+  </ul>
+  <p class="mono">charlie@vylosmedia.com</p>
+</div>
 
-<main id="top">
+<main id="main">
 
-  <!-- Hero: full-bleed editorial, same look as the IG carousels -->
-  <section class="hero hero-texture hero-bleed">
-    <div class="hero-gallery" aria-hidden="true">
-      <img class="hg-side" src="/media/hero-side-m4.jpg?v=2" alt="" width="1080" height="950" decoding="async">
-      <img class="hg-main" src="/media/hero-ferrari-wide.jpg?v=2" alt="" width="1909" height="1071" decoding="async">
-      <img class="hg-side" src="/media/hero-side-m2.jpg?v=3" alt="" width="1080" height="950" decoding="async">
+  <section class="hero" id="top">
+    <div class="hero-media">
+      <picture>
+        <source media="(max-width: 820px) and (orientation: portrait)" srcset="/media/film/hero-phone.jpg">
+        <img src="/media/film/hero.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+      </picture>
+      <video muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1">
+        <source media="(max-width: 820px) and (orientation: portrait)" src="/media/film/hero-phone.mp4" type="video/mp4">
+        <source src="/media/film/hero.mp4" type="video/mp4">
+      </video>
     </div>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <h1><span class="h-lead">the standard your <b>brand</b></span> <span class="h-word">deserves.</span></h1>
-        <p class="h-bracket">[ <b>automotive</b> film, made in san diego ]</p>
-        <div class="cta-row">
-          <a class="link-arrow" href="#latest" data-fallback="#contact">See what we do</a>
-        </div>
+    <div class="wrap hero-meta">
+      <p class="mono"><i class="dot"></i>Automotive film production</p>
+      <p class="mono"><span class="far">San Diego &amp; South OC · 33.15° N</span><button class="mono" id="pause" type="button" aria-label="Pause or play the background film" hidden>Pause</button></p>
+    </div>
+    <div class="wrap hero-foot">
+      <div>
+        <h1><span><b>Automotive</b></span> <span><b>Cinema.</b></span></h1>
+        <p class="hero-sub">Cinema-grade films for exotic dealerships, PPF studios, and performance brands.</p>
+      </div>
+      <div class="hero-cta">
+        <button class="btn" id="reel" type="button" data-title="Vylos Media — Full reel" data-film="/media/film/reel.mp4" data-silent><i class="tri" aria-hidden="true"></i>Play full reel</button>
+        <a class="btn solid" href="#contact">Start a project <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
+    <i class="scroll-line" aria-hidden="true"></i>
   </section>
 
-  <!-- Who we work with -->
-  <section class="band" id="clients">
+  <section class="section" id="work">
     <div class="wrap">
-      <div class="section-head split">
-        <h2>Cinema-quality video for brands that expect <em class="champ">nothing less.</em></h2>
-        <p class="side">Who we work with.</p>
+      <div class="head rv">
+        <div><p class="mono">01 / Selected works</p><h2>Featured productions</h2></div>
+        <p class="mono">06 films</p>
       </div>
-      <div class="tiles three">
-        <article class="tile">
-          <h3>Dealerships and rentals</h3>
-          <p>Luxury and performance dealerships and exotic rentals. Inventory, deliveries and launches, filmed the way the vehicles deserve.</p>
+      <div class="works">
+        <article class="work rv" style="--d:0">
+          <button class="frame" type="button" aria-label="Play Ferrari 812 Superfast — Street film" data-title="Ferrari 812 Superfast — Street film" data-film="/media/film/812.mp4" data-silent>
+            <img src="/media/film/812.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            <video data-src="/media/film/812-preview.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="badge mono" aria-hidden="true">Play ↗</span>
+          </button>
+          <div class="cap"><h3>Ferrari 812 Superfast — Street film</h3><p class="mono">Collector car · 12s film</p></div>
         </article>
-        <article class="tile">
-          <h3>Detail, protection and builds</h3>
-          <p>Detail, ceramic, paint protection, wrap and tint studios, plus performance, wheel and fabrication builds. The craft and the people behind it.</p>
+        <article class="work tall rv" style="--d:1">
+          <button class="frame" type="button" aria-label="Play Porsche 911 GT3 RS — Street film" data-title="Porsche 911 GT3 RS — Street film" data-film="/media/film/gt3-rs.mp4" data-silent>
+            <img src="/media/film/gt3-rs.jpg" alt="" width="900" height="1600" loading="lazy" decoding="async">
+            <video data-src="/media/film/gt3-rs-preview.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="badge mono" aria-hidden="true">Play ↗</span>
+          </button>
+          <div class="cap"><h3>Porsche 911 GT3 RS — Street film</h3><p class="mono">Collector car · 15s vertical reel</p></div>
         </article>
-        <article class="tile">
-          <h3>Clubs, storage and events</h3>
-          <p>Automotive clubs, collector storage and the events that bring them together, captured with the energy of the day.</p>
+        <article class="work tall rv" style="--d:0">
+          <button class="frame" type="button" aria-label="Play BMW M2 CS — Owner film" data-title="BMW M2 CS — Owner film" data-film="/media/film/m2-cs.mp4" data-silent>
+            <img src="/media/film/m2-cs.jpg" alt="" width="900" height="1600" loading="lazy" decoding="async">
+            <video data-src="/media/film/m2-cs-preview.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="badge mono" aria-hidden="true">Play ↗</span>
+          </button>
+          <div class="cap"><h3>BMW M2 CS — Owner film</h3><p class="mono">Private owner · 14s vertical reel</p></div>
         </article>
-        <article class="tile">
-          <h3>Other industries</h3>
-          <p>We take on select projects in other industries, depending on availability. <a href="#contact">Leave us a message</a> and we&#8217;ll get back to you.</p>
+        <article class="work rv" style="--d:1">
+          <button class="frame" type="button" aria-label="Play Ceramic Pro — Studio film" data-title="Ceramic Pro — Studio film" data-film="/media/film/ceramic-pro.mp4" data-silent>
+            <img src="/media/film/ceramic-pro.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            <video data-src="/media/film/ceramic-pro-preview.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="badge mono" aria-hidden="true">Play ↗</span>
+          </button>
+          <div class="cap"><h3>Ceramic Pro — Studio film</h3><p class="mono">PPF and detail · 14s film</p></div>
+        </article>
+        <article class="work rv" style="--d:0">
+          <button class="frame" type="button" aria-label="Play Porsche 911 S/T — Street film" data-title="Porsche 911 S/T — Street film" data-film="/media/film/911-st.mp4" data-silent>
+            <img src="/media/film/911-st.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            <video data-src="/media/film/911-st-preview.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="badge mono" aria-hidden="true">Play ↗</span>
+          </button>
+          <div class="cap"><h3>Porsche 911 S/T — Street film</h3><p class="mono">Collector car · 12s film</p></div>
+        </article>
+        <article class="work tall rv" style="--d:1">
+          <button class="frame" type="button" aria-label="Play Mercedes E55 AMG — Street film" data-title="Mercedes E55 AMG — Street film" data-film="/media/film/e55-amg.mp4" data-silent>
+            <img src="/media/film/e55-amg.jpg" alt="" width="900" height="1600" loading="lazy" decoding="async">
+            <video data-src="/media/film/e55-amg.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="badge mono" aria-hidden="true">Play ↗</span>
+          </button>
+          <div class="cap"><h3>Mercedes E55 AMG — Street film</h3><p class="mono">Collector car · 8s vertical cut</p></div>
         </article>
       </div>
     </div>
   </section>
 
-
-  <!-- Instagram -->
-  <section id="latest" class="latest" data-feed="https://feeds.behold.so/8zb5Au4tAp2fkbW3E5YZ" hidden>
+  <section class="section" id="sectors" style="padding-top:0">
     <div class="wrap">
-      <div class="section-head split">
-        <h2>Fresh from @vylosmedia.</h2>
+      <div class="head rv"><div><p class="mono">02 / Who we film</p><h2>Strictly automotive</h2></div></div>
+    </div>
+    <div class="sectors">
+      <div class="wrap grid">
+        <ul class="rows">
+          <li class="row on">
+            <span class="mono" aria-hidden="true">01</span>
+            <h3 style="margin:0;font:inherit"><button type="button" aria-expanded="true" aria-controls="sector-1"><span>Dealerships &amp; exotic rentals</span><i aria-hidden="true">→</i></button></h3>
+            <div class="more" id="sector-1"><div>
+              <p>Luxury and performance inventory, client deliveries, and vehicle launches—filmed to match the caliber of the cars on your floor.</p>
+              <video class="inline" data-src="/media/film/m2-cs-preview.mp4" poster="/media/film/m2-cs.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </div></div>
+          </li>
+          <li class="row">
+            <span class="mono" aria-hidden="true">02</span>
+            <h3 style="margin:0;font:inherit"><button type="button" aria-expanded="true" aria-controls="sector-2"><span>PPF, wrap &amp; detail studios</span><i aria-hidden="true">→</i></button></h3>
+            <div class="more" id="sector-2"><div>
+              <p>Paint protection, ceramic coatings, full wraps, and custom builds—capturing the precision, gloss, and craftsmanship behind every bay.</p>
+              <video class="inline" data-src="/media/film/ceramic-pro-preview.mp4" poster="/media/film/ceramic-pro.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </div></div>
+          </li>
+          <li class="row">
+            <span class="mono" aria-hidden="true">03</span>
+            <h3 style="margin:0;font:inherit"><button type="button" aria-expanded="true" aria-controls="sector-3"><span>Clubs, storage &amp; events</span><i aria-hidden="true">→</i></button></h3>
+            <div class="more" id="sector-3"><div>
+              <p>Private automotive clubs, collector vaults, and rallies—distilling the sound, machines, and atmosphere of the day into cinema.</p>
+              <video class="inline" data-src="/media/film/e55-amg.mp4" poster="/media/film/e55-amg.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </div></div>
+          </li>
+        </ul>
+        <div class="stage" aria-hidden="true"><div>
+          <div class="shot on"><img src="/media/film/m2-cs.jpg" alt="" loading="lazy" decoding="async"><video data-src="/media/film/m2-cs-preview.mp4" muted loop playsinline preload="none"></video></div>
+          <div class="shot"><img src="/media/film/ceramic-pro.jpg" alt="" loading="lazy" decoding="async"><video data-src="/media/film/ceramic-pro-preview.mp4" muted loop playsinline preload="none"></video></div>
+          <div class="shot"><img src="/media/film/e55-amg.jpg" alt="" loading="lazy" decoding="async"><video data-src="/media/film/e55-amg.mp4" muted loop playsinline preload="none"></video></div>
+        </div></div>
       </div>
-      <div class="ig-rail">
-        <button class="ig-arrow prev" type="button" aria-label="Previous posts" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="ig-grid" id="ig-grid" tabindex="0" aria-label="Instagram posts, scroll sideways"></div>
-        <button class="ig-arrow next" type="button" aria-label="Next posts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-      <p class="ig-more"><a class="link-arrow" href="https://instagram.com/vylosmedia" target="_blank" rel="noopener">Follow along on Instagram</a></p>
     </div>
   </section>
 
-  <!-- Contact -->
-  <section class="band" id="contact">
-    <div class="wrap"><div class="cta-card contact-grid">
-      <div class="contact-copy">
-        <h2>Let’s make something <em class="champ">worth watching.</em></h2>
-        <p class="sub">We reply personally within 48 hours.</p>
-        <dl class="channels">
-          <div><dt>Email</dt><dd><span id="email">charlie@vylosmedia.com</span></dd></div>
-          <div><dt>Instagram</dt><dd><a href="https://instagram.com/vylosmedia" target="_blank" rel="noopener">@vylosmedia</a></dd></div>
-        </dl>
+  <section class="standard" id="standard" style="padding-top:clamp(48px,6vw,96px)">
+    <div class="wrap">
+      <p class="mono rv">03 / The standard</p>
+      <h2 class="rv">Six-figure machines shouldn’t be sold with iPhone clips.</h2>
+      <dl class="spec rv">
+        <div><dt class="mono">Territory</dt><dd>San Diego County &amp; South OC</dd></div>
+        <div><dt class="mono">Deliverables</dt><dd>4K Commercials &amp; Vertical Reels</dd></div>
+        <div><dt class="mono">Response</dt><dd>Direct Producer — Within 24 Hours</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section inquire" id="contact">
+    <div class="wrap grid">
+      <div class="rv">
+        <p class="mono">04 / Inquire</p>
+        <h2>Let’s make something worth watching.</h2>
+        <p class="lead">Tell us what you’re building or selling. We reply personally within 24 hours.</p>
+        <div class="direct">
+          <div><button id="copy" type="button" data-mail="charlie@vylosmedia.com" aria-label="Copy charlie@vylosmedia.com">charlie@vylosmedia.com</button><span class="mono copied" role="status"></span></div>
+          <a href="https://instagram.com/vylosmedia" target="_blank" rel="noopener">Instagram — @vylosmedia</a>
+        </div>
       </div>
-      <form class="form" id="leadForm" action="https://formspree.io/f/xyezvdvj" method="POST" novalidate>
-        <div class="row">
-          <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
-          <label for="f-biz">Business<input id="f-biz" name="business" autocomplete="organization" required></label>
+      <div class="rv" style="--d:1">
+        <form id="leadForm" action="https://formspree.io/f/xyezvdvj" method="POST" novalidate>
+          <fieldset>
+            <legend class="mono">Project type</legend>
+            <div class="pills">
+              <label><input type="checkbox" name="project_type" value="Dealership / Inventory"><span>Dealership / Inventory</span></label>
+              <label><input type="checkbox" name="project_type" value="PPF / Wrap / Detail"><span>PPF / Wrap / Detail</span></label>
+              <label><input type="checkbox" name="project_type" value="Event / Club"><span>Event / Club</span></label>
+              <label><input type="checkbox" name="project_type" value="Monthly Retainer"><span>Monthly Retainer</span></label>
+            </div>
+          </fieldset>
+          <div class="fields">
+            <label class="field" for="f-name"><span>Name</span><input id="f-name" name="name" autocomplete="name" required></label>
+            <label class="field" for="f-biz"><span>Business / Dealership</span><input id="f-biz" name="business" autocomplete="organization" required></label>
+            <label class="field" for="f-email"><span>Email</span><input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" required></label>
+            <label class="field" for="f-ig"><span>Instagram Handle (optional)</span><input id="f-ig" name="instagram" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
+            <label class="field full" for="f-msg"><span>Tell us about your project, timeline, or goals (optional)</span><textarea id="f-msg" name="message" rows="4"></textarea></label>
+          </div>
+          <button class="btn solid send" type="submit"><span>Send inquiry</span> <i class="arr" aria-hidden="true" style="font-style:normal">→</i></button>
+          <p class="status" role="alert" hidden></p>
+        </form>
+        <div class="sent" tabindex="-1" hidden>
+          <h3>Inquiry sent.</h3>
+          <p>Charlie will reply from charlie@vylosmedia.com within 24 hours. If you don’t see it, check your spam folder.</p>
         </div>
-        <div class="row">
-          <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" required></label>
-          <label for="f-ig"><span>Instagram <span class="opt">(optional)</span></span><input id="f-ig" name="instagram" placeholder="@yourbrand…" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
-        </div>
-        <label for="f-msg"><span>Tell us about your project <span class="opt">(optional)</span></span><textarea id="f-msg" name="message" rows="4"></textarea></label>
-        <button class="btn btn-dark btn-block" type="submit">Send message</button>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite" hidden></p>
-      </form>
-    </div></div>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer class="footer">
-  <div class="wrap footer-inner">
-    <div class="brand"><img src="/media/mark-white.png?v=1" alt="" width="24" height="24"><span translate="no">Vylos Media</span></div>
-    <p class="copyright">© <span id="year">2026</span> Vylos Media</p>
-    <div class="footer-links">
-      <a href="#contact">Contact</a>
+  <div class="wrap mono">
+    <p>© 2026 Vylos Media</p>
+    <nav aria-label="Footer">
+      <a href="/pricing/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/about/">About</a>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
-    </div>
+    </nav>
   </div>
 </footer>
 
+<dialog class="player" aria-label="Film player">
+  <div class="top"><p class="mono title"></p><button class="mono" type="button" data-act="close">Close</button></div>
+  <video playsinline></video>
+  <div class="bar">
+    <button class="mono" type="button" data-act="play">Pause</button>
+    <input class="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the film">
+    <span class="mono time">0:00 / 0:00</span>
+    <button class="mono" type="button" data-act="mute">Mute</button>
+  </div>
+</dialog>
 
-<script src="/vendor/lenis.min.js?v=202612160200" defer></script>
-<script src="/main.js?v=202612160200" defer></script>
+<script src="/site.js?v=202612230100" defer></script>
 </body>
 </html>
