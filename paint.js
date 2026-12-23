@@ -55,7 +55,9 @@
     '  float fl=noise(gl_FragCoord.xy*.62)*hash(gl_FragCoord.xy);',
     '  base+=col*uFinish.y*pow(fl,5.)*(.15+soft)*2.4;',
     '  float fres=.05+.95*pow(1.-clamp(dot(n,v),0.,1.),4.);',
-    '  vec3 c=base+mix(vec3(1.),col*1.6,.45)*env*(.15+fres)*uFinish.z+vec3(1.)*pow(env,3.)*.30*uFinish.z*(1.-k);',
+    // Champagne on the crease, cool sky on the open panels
+    '  float crease=p.y-(.22+.15*p.x-.09*p.x*p.x);vec3 lamp=mix(vec3(.62,.80,1.),vec3(1.,.78,.42)*1.25,1.-smoothstep(.03,.13,abs(crease)));',
+    '  vec3 c=base+mix(vec3(1.),col*1.7,.62)*env*(.15+fres)*uFinish.z+lamp*pow(env,3.)*.42*uFinish.z*(1.-k);',
     '  c*=1.-.30*smoothstep(.5,1.7,length(p*vec2(.72,1.)));',
     '  c*=mix(1.,.27,uDim);',                                                  // studio lights down behind text
     '  c*=1.-.45*smoothstep(.80,1.,uv.y);',
