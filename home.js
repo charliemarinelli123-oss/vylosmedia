@@ -8,7 +8,9 @@
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var touch = matchMedia('(hover: none)').matches;
   var saveData = !!(navigator.connection && navigator.connection.saveData);
-  var WORLDS = 5, nav = $('nav');
+  // Posts that should never show here: add the code from the Instagram link (instagram.com/reel/CODE/)
+  var SKIP = [];
+  var WORLDS = 4, nav = $('nav');
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var span = function (t, a, b) { return clamp((t - a) / (b - a), 0, 1); };
   var out = function (t) { return 1 - Math.pow(1 - t, 4); };
@@ -47,7 +49,8 @@
     all.sort(function (a, b) { return b.score - a.score; });
     var o = all[0] || { l: .5, c: .01, h: 240 };
     if (o.purple) o.c = .012;                                   // never purple
-    return toRgb({ l: clamp(o.l, .40, .70), c: Math.min(o.c, .19), h: o.h });
+    if (o.c < .035) o.c *= .35;                                 // greys read as clean silver, not khaki
+    return toRgb({ l: clamp(o.l, .36, .66), c: Math.min(o.c, .15), h: o.h });
   }
 
   /* ---------- Names: read the vehicle out of the caption ---------- */
@@ -82,7 +85,11 @@
 
   /* ---------- Paint ---------- */
   var paint = window.VylosPaint ? window.VylosPaint($('paint'), still) : null;
-  function spray(rgb) { if (paint) paint.spray(rgb); else document.body.style.background = css(rgb.map(function (v) { return v * .5; })); }
+  function spray(rgb) {
+    var o = toLch(rgb.map(function (v) { return v * 255; }));
+    root.style.setProperty('--deep', css(toRgb({ l: .17, c: Math.min(o.c * .3, .03), h: o.h })));   // the dark sections are a shade of the paint
+    if (paint) paint.spray(rgb); else document.body.style.background = css(rgb.map(function (v) { return v * .5; }));
+  }
 
   /* ---------- Playback: one video at a time ---------- */
   var current = null;
@@ -131,13 +138,13 @@
   }
   function layout() {
     vw = stage.clientWidth; vh = stage.clientHeight; tall = vw < 760 || vw / vh < .85;
-    var gut = parseFloat(getComputedStyle(document.querySelector('.nav')).paddingLeft);
-    var high = $('nav').offsetHeight + 8, low = vh - document.querySelector('.stage-foot').offsetHeight - 40;
+    var gut = parseFloat(getComputedStyle($('more').querySelector('.head')).paddingLeft);
+    var high = $('nav').getBoundingClientRect().height + 34, low = vh - document.querySelector('.dock').offsetHeight - 40;
     work.style.height = (worlds.length - .22) * vh * 1.25 + vh + 'px';
     worlds.forEach(function (w) {
       var r = w.post.ratio, H, W;
       if (tall) { H = Math.min((low - high) * .62, (vw - gut * 2) / r); W = H * r; w.cy = (low + high) / 2; }
-      else { H = Math.min(vh * .74, vw * .50 / r); W = H * r; w.cy = vh * .455; }
+      else { H = Math.min(low - high - 28, vw * .50 / r); W = H * r; w.cy = (low + high) / 2; }
       w.W = W; w.H = H;
       w.reel.style.width = W + 'px'; w.reel.style.height = H + 'px';
       w.reel.style.marginLeft = -W / 2 + 'px'; w.reel.style.marginTop = w.cy - vh / 2 - H / 2 + 'px';
@@ -163,7 +170,7 @@
     if (i === live) return; live = i;
     var w = worlds[i];
     [].forEach.call($('strip').children, function (b, n) { b.setAttribute('aria-current', n === i ? 'true' : 'false'); });
-    $('caption').textContent = w.post.line; $('openPost').href = w.post.link;
+    $('openPost').href = w.post.link;
     $('playToggle').hidden = !w.post.video;
   }
   function render() {
@@ -171,7 +178,7 @@
     var k = i0 < n - 1 ? inOut(span(local, .84, 1.0)) : 0;
     var a = worlds[i0].color, b = (worlds[i0 + 1] || worlds[i0]).color;
     var c = [0, 1, 2].map(function (j) { return a[j] + (b[j] - a[j]) * k; });
-    work.style.setProperty('--world', css(c)); var tn = tone(c); if (work.dataset.tone !== tn) { work.dataset.tone = tn; if (inStage && !nav.classList.contains('open') && work.getBoundingClientRect().top <= 32) nav.dataset.tone = tn; }
+    work.style.setProperty('--world', css(c)); work.dataset.tone = tone(c);
     setLive(k > .5 ? i0 + 1 : i0);
     worlds.forEach(function (w, i) {
       var t = still ? (i === i0 ? .6 : 9) : pos - i;
@@ -251,7 +258,7 @@
       return a;
     });
     function flow() {
-      var target = innerWidth < 700 ? 1.1 : innerWidth < 1200 ? 2.1 : 2.7, row = null, sum = 0;
+      var target = innerWidth < 700 ? 1.1 : 2.2, row = null, sum = 0;
       wall.textContent = '';
       shots.forEach(function (s, i) {
         if (!row) { row = document.createElement('div'); row.className = 'row'; wall.appendChild(row); sum = 0; }
@@ -282,14 +289,12 @@ if (sum >= target) row = null;
   function noFeed() {
     work.hidden = true; $('more').hidden = true;
     [].forEach.call(document.querySelectorAll('[data-needs-feed]'), function (a) { a.href = 'https://instagram.com/vylosmedia'; });
-    spray(toRgb({ l: .5, c: .15, h: 25 }));
+    spray(toRgb({ l: .56, c: .012, h: 250 }));
   }
   fetch(document.body.dataset.feed).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-    var posts = (Array.isArray(d) ? d : d.posts || []).slice(0, 14).map(read).filter(Boolean);
+    var posts = (Array.isArray(d) ? d : d.posts || []).filter(function (p) { return !SKIP.some(function (k) { return (p.permalink || '').indexOf(k) > -1; }); }).slice(0, 14).map(read).filter(Boolean);
     if (!posts.length) return noFeed();
-    var first = posts[0], tag = $('latest');
-    spray(first.color);
-    tag.querySelector('img').src = first.small; tag.querySelector('b').textContent = first.name.join(' '); tag.hidden = false;
+    spray(posts[0].color); dress(posts);
     work.hidden = false; buildWorlds(posts.slice(0, WORLDS));
     if (posts.length > WORLDS) { $('more').hidden = false; buildWall(posts.slice(WORLDS)); }
     if (location.hash.length > 1) { var h = document.getElementById(location.hash.slice(1)); if (h) h.scrollIntoView(); }
@@ -297,7 +302,7 @@ if (sum >= target) row = null;
   }).catch(noFeed);
 
   /* ---------- Scroll: paint visibility, navigation color, light position ---------- */
-  var zones = [].slice.call(document.querySelectorAll('[data-paint]')), rows = [].slice.call(document.querySelectorAll('[data-finish]')), queued = false, lastY = 0, finish = 'gloss';
+  var zones = [].slice.call(document.querySelectorAll('[data-paint]')), queued = false;
   function onScroll() {
     queued = false;
     var y = scrollY, h = innerHeight, seen = false;
@@ -306,31 +311,48 @@ if (sum >= target) row = null;
     if (paint) {
       paint.show(seen);
       if (seen) {
+        paint.dim(y < h * .9 ? 0 : 1);
         paint.scroll(y < h * 1.2 ? y / h * .8 : .04 + .05 * Math.sin(y / h * 1.4));
-        var next = 'gloss', wr = $('who').getBoundingClientRect();
-        if (wr.top < h * .6 && wr.bottom > h * .5) rows.forEach(function (r) { if (r.getBoundingClientRect().top < h * .55) next = r.dataset.finish; });
-        if (next !== finish) { finish = next; paint.finish(next); }
       }
-    }
-    if (!nav.classList.contains('open')) {
-      var under = 'light', mid = nav.offsetHeight / 2, over = function (el) { if (el.hidden) return false; var r = el.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; };
-      if (over(work)) under = work.dataset.tone || 'light'; else if (over($('more')) || over($('who'))) under = 'dark';
-      nav.dataset.tone = under;
-      // Tucks away while reading down the paper sections, returns on the way up
-      var paper = over($('more')) || over($('who'));
-      if (Math.abs(y - lastY) > 6) { nav.classList.toggle('away', paper && y > lastY); lastY = y; }
-      if (!paper) nav.classList.remove('away');
     }
   }
   addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);
-  nav.addEventListener('focusin', function () { nav.classList.remove('away'); });
   if (paint && !still && !touch) addEventListener('pointermove', function (e) { paint.light(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); }, { passive: true });
   onScroll();
 
+  /* ---------- Headline: each letter comes on in turn, in step with the headlight ---------- */
+  var led = $('led');
+  led.innerHTML = '<span class="sr">' + led.textContent + '</span>' + led.textContent.split('').map(function (c, i) { return '<i aria-hidden="true" style="--i:' + i + '">' + c + '</i>'; }).join('');
+  setTimeout(function () { led.classList.add('on'); if (paint) paint.ignite(); }, still ? 0 : 900);
+
+  /* ---------- Who we work with: three frosted glass bays, the open one clears ---------- */
+  var bays = [].slice.call(document.querySelectorAll('.bay')), whoSeen = false;
+  function openBay(b) {
+    bays.forEach(function (x) { var on = x === b; x.classList.toggle('open', on); x.querySelector('button').setAttribute('aria-expanded', on); });
+    if (paint) paint.finish(b.dataset.finish);
+    if (whoSeen && !still && !saveData) play(b);
+  }
+  bays.forEach(function (b) {
+    b.addEventListener('click', function () { openBay(b); });
+    b.querySelector('button').addEventListener('focus', function () { openBay(b); });
+    if (!touch) b.addEventListener('mouseenter', function () { openBay(b); });
+  });
+  if (!touch) $('bays').addEventListener('pointermove', function (e) { var b = e.target.closest('.bay'); if (!b) return; var r = b.getBoundingClientRect(); b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
+  function dress(posts) {
+    bays.forEach(function (b, i) {
+      var p = posts[(i + 1) % posts.length], m = document.createElement('div'), f = document.createElement('img');
+      m.className = 'bay-media'; media(m, p, true); f.src = p.small; f.alt = ''; f.className = 'frost'; f.loading = 'lazy'; m.appendChild(f); b.insertBefore(m, b.firstChild);
+    });
+    new IntersectionObserver(function (e) {
+      whoSeen = e[0].isIntersecting; var b = document.querySelector('.bay.open');
+      if (whoSeen) { if (!still && !saveData) play(b); if (paint) paint.finish(b.dataset.finish); } else { if (current && current.classList.contains('bay')) stop(); if (paint) paint.finish('gloss'); }
+    }, { threshold: .35 }).observe($('bays'));
+  }
+
   /* ---------- Phone menu ---------- */
   var btn = $('menuToggle');
-  function menu(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Close' : 'Menu'; root.style.overflow = open ? 'hidden' : ''; if (!open) onScroll(); }
+  function menu(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Close' : 'Menu'; root.style.overflow = open ? 'hidden' : ''; }
   btn.addEventListener('click', function () { menu(!nav.classList.contains('open')); });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); btn.focus(); } });
