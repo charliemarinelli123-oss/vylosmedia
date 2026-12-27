@@ -41,7 +41,7 @@
   var near = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } });
   }, { rootMargin: '500px 0px' });
-  $$('.frame video, .stage video').forEach(function (v) { near.observe(v); });
+  $$('.frame video').forEach(function (v) { near.observe(v); });
 
   /* Hero film */
   var film = $('.hero video'), pause = $('#pause'), halted = still, heroIn = true;
@@ -71,24 +71,14 @@
     }
   });
 
-  /* Sectors */
-  var rows = $$('.row'), shots = $$('.shot'), stage = $('.stage'), active = 0, stageIn = false;
-  var wide = matchMedia('(min-width: 821px)');
-  function runShots() {
-    shots.forEach(function (s, i) {
-      var v = $('video', s);
-      if (i === active && stageIn && !still) { load(v); play(v); } else v.pause();
-    });
-  }
+  /* Sectors: a highlight on a computer, open and close on a phone */
+  var rows = $$('.row'), wide = matchMedia('(min-width: 821px)');
   function pick(i, toggle) {
-    active = toggle && rows[i].classList.contains('on') ? -1 : i;
+    var active = toggle && rows[i].classList.contains('on') ? -1 : i;
     rows.forEach(function (r, n) {
-      var on = n === active, v = $('.inline', r);
-      r.classList.toggle('on', on);
-      $('button', r).setAttribute('aria-expanded', wide.matches || on);
-      if (!wide.matches && on) { load(v); if (!still) play(v); } else v.pause();
+      r.classList.toggle('on', n === active);
+      $('button', r).setAttribute('aria-expanded', wide.matches || n === active);
     });
-    if (wide.matches) { shots.forEach(function (s, n) { s.classList.toggle('on', n === active); }); runShots(); }
   }
   rows.forEach(function (r, i) {
     r.addEventListener('mouseenter', function () { if (wide.matches && hover) pick(i); });
@@ -98,7 +88,6 @@
   if (rows.length) {
     pick(0);
     wide.addEventListener('change', function () { pick(0); });
-    new IntersectionObserver(function (e) { stageIn = e[0].isIntersecting; runShots(); }).observe(stage);
   }
 
   /* Player */
