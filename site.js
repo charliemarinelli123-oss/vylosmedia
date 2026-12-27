@@ -9,9 +9,11 @@
 
   /* Header */
   var nav = $('.nav'), hero = $('.hero');
-  if (hero) new IntersectionObserver(function (e) {
-    nav.classList.toggle('solid', !e[0].isIntersecting);
-  }, { rootMargin: '-72px 0px 0px' }).observe(hero);
+  if (!nav.classList.contains('solid')) {
+    var header = function () { nav.classList.toggle('solid', window.scrollY > 20); };
+    addEventListener('scroll', header, { passive: true });
+    header();
+  }
 
   var menu = $('.menu'), drawer = $('.drawer');
   function setMenu(open) {
@@ -129,8 +131,15 @@
       clearTimeout(wait);
       wait = setTimeout(begin, 6000);
       cancelAnimationFrame(frame); tick();
+      /* Phones hold back the download until play is asked for, so start in the tap itself */
+      if (!hover) begin();
     };
-    var begin = function () { clearTimeout(wait); wait = 0; if (player.open) play(pv); };
+    var begin = function () {
+      clearTimeout(wait); wait = 0;
+      if (!player.open) return;
+      var p = pv.play();
+      if (p) p.catch(function () { if (player.open && pv.paused) bPlay.textContent = 'Play'; });
+    };
     pv.addEventListener('canplaythrough', function () { if (wait) begin(); });
     var toggle = function () {
       if (wait) return begin();
@@ -163,16 +172,23 @@
 
   /* Copy email */
   var mail = $('#copy');
+  var copied;
   if (mail) mail.addEventListener('click', function () {
     var note = $('.copied');
     navigator.clipboard.writeText(mail.dataset.mail).then(function () {
       note.textContent = 'Copied'; note.classList.add('on');
-      setTimeout(function () { note.classList.remove('on'); note.textContent = ''; }, 2200);
+      clearTimeout(copied);
+      copied = setTimeout(function () { note.classList.remove('on'); note.textContent = ''; }, 2200);
     }).catch(function () { location.href = 'mailto:' + mail.dataset.mail; });
   });
 
   /* Inquiry form */
   var form = $('#leadForm');
+  if (form) form.addEventListener('input', function (e) {
+    if (e.target.getAttribute('aria-invalid') !== 'true') return;
+    e.target.setAttribute('aria-invalid', 'false');
+    if (!$('[aria-invalid=true]', form)) $('.status', form).hidden = true;
+  });
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var status = $('.status', form), send = $('.send', form), data = new FormData(form), bad = [];
@@ -205,6 +221,7 @@
       status.hidden = false;
       status.textContent = 'That didn’t go through. Try again, or email charlie@vylosmedia.com.';
       send.disabled = false;
+      send.focus({ preventScroll: true });
       $('span', send).textContent = 'Send inquiry';
     });
   });
