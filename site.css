@@ -105,6 +105,7 @@ h1,h2,.display{font-family:var(--display);font-weight:600;letter-spacing:-.035em
 .works{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(56px,6vw,104px) clamp(24px,2vw,32px)}
 .work{grid-column:span 7}
 .work.tall{grid-column:span 5}
+.work.half{grid-column:span 6}
 .work:nth-child(-n+2){align-self:end}
 .frame{position:relative;display:block;width:100%;overflow:hidden;background:var(--carbon);border:1px solid var(--line);aspect-ratio:16/10;transition:border-color .7s var(--ease)}
 .tall .frame{aspect-ratio:4/5}
@@ -280,7 +281,7 @@ legend{padding:0;margin-bottom:18px}
   .hero-cta{width:100%}
   .hero-cta .btn{flex:1;padding:0 10px;font-size:12px;letter-spacing:.03em;gap:10px}
   .works{grid-template-columns:1fr;gap:56px}
-  .work,.work.tall{grid-column:auto}
+  .work,.work.tall,.work.half{grid-column:auto}
   .badge{opacity:1;padding:10px 13px}
   .sectors .grid{grid-template-columns:1fr}
   .stage{display:none}
